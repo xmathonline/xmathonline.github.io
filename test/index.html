@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daraja testi — XMath Online</title>
+<meta name="description" content="Matematikadan darajangizni bepul aniqlang: 15 ta savol, 30 daqiqa. Natija va sizga mos o'quv yo'li darhol.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XMath Online">
+<meta property="og:title" content="Matematikadan darajangiz qaysi? — bepul test">
+<meta property="og:description" content="15 ta savol, 30 daqiqa. Natija va sizga mos yo'l darhol chiqadi.">
+<meta property="og:url" content="https://xmathonline.github.io/test/">
+<meta property="og:image" content="https://xmathonline.github.io/og-test.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A2A5B">
+<link rel="icon" href="../favicon.png">
+<style>
+:root{--navy:#0A2A5B;--navy2:#0f3672;--blue:#3D5AA8;--sky:#e9effb;--ink:#14213d;--mute:#5b6680;--line:#e2e8f3;--ok:#16a05a;--bad:#d64545;--gold:#d9a521}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f3f6fc;line-height:1.5;font-size:16px;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(10,42,91,.97);backdrop-filter:blur(8px)}
+header .wrap{max-width:1080px;display:flex;align-items:center;justify-content:space-between;height:62px}
+header nav a{color:#dbe4f7;text-decoration:none;font-size:14px;margin-left:20px}
+header nav a.on{color:#fff;font-weight:700}
+header .hcta{background:#fff;color:var(--navy);padding:9px 14px;border-radius:10px;font-weight:700}
+@media(max-width:760px){header nav a:not(.hcta){display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s,opacity .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-b{background:var(--blue);color:#fff;box-shadow:0 8px 22px rgba(61,90,168,.35)}
+.btn-n{background:var(--navy);color:#fff}
+.btn-g{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-w{background:#fff;color:var(--navy)}
+.top{background:radial-gradient(900px 380px at 85% -20%,#2d4d9a 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:38px 0 90px;position:relative;overflow:hidden;isolation:isolate}
+.top .xm{position:absolute;right:-60px;top:-10px;width:420px;aspect-ratio:446/370;z-index:-1;-webkit-mask:url(../x-mark.svg) center/contain no-repeat;mask:url(../x-mark.svg) center/contain no-repeat;
+ background:linear-gradient(110deg,rgba(255,255,255,.05) 35%,rgba(170,195,255,.4) 48%,rgba(255,255,255,.05) 60%);background-size:260% 100%;animation:xshine 7s linear infinite}
+@keyframes xshine{from{background-position:130% 0}to{background-position:-30% 0}}
+.top h1{font-size:34px;line-height:1.12;margin:10px 0 10px;letter-spacing:-.02em}
+.top p{color:#d6e0f5;margin:0;max-width:560px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:13px}
+.box{background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(10,42,91,.14);margin-top:-62px;padding:28px;position:relative}
+@media(max-width:600px){.box{padding:22px 18px;border-radius:20px}.top h1{font-size:27px}}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 20px}
+.facts div{background:var(--sky);border-radius:14px;padding:12px;text-align:center}
+.facts b{display:block;font-size:24px;color:var(--navy)}.facts span{font-size:13px;color:var(--mute)}
+.secs{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.secs li{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.secs li b{flex:0 0 34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.secs small{display:block;color:var(--mute)}
+.rules{font-size:14px;color:var(--mute);background:#fff8e6;border:1px solid #f3dc9c;border-radius:14px;padding:12px 14px;margin-bottom:20px}
+.full{width:100%}
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.sec-tag{font-weight:700;color:var(--blue)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy);background:var(--sky);border-radius:10px;padding:5px 10px}
+.timer.low{color:#fff;background:var(--bad)}
+.bar{height:8px;background:var(--sky);border-radius:9px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3D5AA8,#6f8ff0);border-radius:9px;transition:width .4s}
+.qn{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.qt{font-size:22px;line-height:1.5;margin:6px 0 20px;color:var(--ink)}
+.qt i,.op i{font-family:"Times New Roman",Georgia,serif;font-size:1.12em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em;line-height:1.25}
+.fr>span:last-child{border-top:1.5px solid currentColor;padding-top:1px}
+.ov{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.ops{grid-template-columns:1fr}}
+.op{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:62px;padding:12px 16px;border:2px solid var(--line);border-radius:16px;background:#fff;font:inherit;font-size:19px;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s,transform .1s}
+.op:hover{border-color:#b9c8ee}
+.op:active{transform:scale(.99)}
+.op .l{flex:0 0 34px;height:34px;border-radius:10px;background:var(--sky);color:var(--navy);font-weight:800;display:grid;place-items:center;font-size:15px;font-family:Inter,system-ui,sans-serif}
+.op.sel{border-color:var(--blue);background:#eef3ff}
+.op.sel .l{background:var(--blue);color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.skip{background:none;border:0;color:var(--mute);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:8px}
+.qmap{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+.qmap button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
+.qmap button.done{background:var(--sky);border-color:#c7d4f3;color:var(--navy)}
+.qmap button.cur{border-color:var(--blue);color:var(--blue)}
+/* lead */
+.lead-ic{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#3D5AA8,#0A2A5B);display:grid;place-items:center;font-size:30px;margin-bottom:12px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input{width:100%;font:inherit;font-size:17px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;outline:none;background:#fff}
+input:focus{border-color:var(--blue)}
+.ph{display:flex;align-items:stretch}
+.ph span{display:grid;place-items:center;padding:0 12px;border:2px solid var(--line);border-right:0;border-radius:14px 0 0 14px;background:var(--sky);font-weight:700;color:var(--navy)}
+.ph input{border-radius:0 14px 14px 0}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+/* result */
+.res-top{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+@media(max-width:560px){.res-top{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring{width:150px;height:150px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font-size:40px;line-height:1;color:var(--navy)}.ring small{display:block;color:var(--mute);font-size:13px}
+.lvl{display:inline-block;background:var(--sky);color:var(--navy);font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px;letter-spacing:.02em}
+.res-top h2{margin:8px 0 6px;font-size:26px;line-height:1.15;color:var(--navy)}
+.res-top p{margin:0;color:var(--mute)}
+.sbars{display:grid;gap:12px;margin:24px 0}
+.sb{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.sb .t{height:12px;background:var(--sky);border-radius:9px;overflow:hidden}
+.sb .t i{display:block;height:100%;width:0;border-radius:9px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.sb b{text-align:right;color:var(--navy)}
+@media(max-width:520px){.sb{grid-template-columns:110px 1fr 40px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff}
+.chips .y{background:var(--ok)}.chips .n{background:var(--bad)}.chips .s{background:#a8b2c7}
+.legend{font-size:13px;color:var(--mute);margin:8px 0 0}
+.rec{margin:22px 0;background:linear-gradient(135deg,#eef3ff,#e3ebff);border:1px solid #cfdaf6;border-radius:18px;padding:18px}
+.rec h3{margin:0 0 6px;color:var(--navy);font-size:18px}.rec p{margin:0}
+.sent{display:flex;gap:10px;align-items:flex-start;background:#eafaf1;border:1px solid #b9e8cd;color:#11683b;border-radius:14px;padding:12px 14px;font-size:14.5px;margin-bottom:18px}
+.acts{display:grid;gap:10px}
+.foot{text-align:center;color:var(--mute);font-size:13px;padding:26px 0 40px}
+.foot a{color:var(--blue)}
+.hide{display:none!important}
+.fade{animation:fin .35s ease both}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body[data-v="s-quiz"] .top{padding:14px 0 78px}body[data-v="s-quiz"] .top h1,body[data-v="s-quiz"] .top p{display:none}
+@media(max-width:600px){.nav .btn{padding:13px 18px}.nav{display:grid;grid-template-columns:auto 1fr;}.nav .skip{grid-column:1/-1;order:3}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.brand{position:relative;display:inline-block;line-height:0}
+.brand img{height:36px;width:auto;display:block}
+.brand .shine{position:absolute;inset:0;-webkit-mask:url(../logo-white.svg) center/contain no-repeat;mask:url(../logo-white.svg) center/contain no-repeat;
+ background:linear-gradient(105deg,transparent 35%,rgba(160,190,255,.95) 50%,transparent 65%);background-size:300% 100%;animation:lgshine 7s ease-in-out infinite}
+@keyframes lgshine{0%,55%{background-position:120% 0}85%,100%{background-position:-20% 0}}
+@media(prefers-reduced-motion:reduce){.brand .shine{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="XMath Online — bosh sahifa"><img src="../logo-white.svg" alt="XMath Online" width="105" height="36"><i class="shine" aria-hidden="true"></i></a>
+    <nav>
+      <a href="../#natijalar">Natijalar</a><a href="../sinov/">Sinov darsi</a><a href="../test/" class="on">Daraja testi</a><a href="../#savollar">Savollar</a>
+      <a class="hcta" href="https://t.me/xmath_admin?text=Assalomu%20alaykum%21%20Sayt%20orqali%20yozyapman%2C%20XMath%20Online%20kursi%20haqida%20bilmoqchiman." target="_blank" rel="noopener">Yozilish</a>
+    </nav>
+  </div>
+</header>
+<div class="top">
+  <i class="xm" aria-hidden="true"></i>
+  <div class="wrap">
+    <span class="pill">🧪 Bepul · Noldan Milliy sertifikatgacha</span>
+    <h1>Matematikadan darajangiz qaysi?</h1>
+    <p>15 ta savolni yeching — qaysi bosqichdan boshlashingiz kerakligini darhol ko'rasiz.</p>
+  </div>
+</div>
+<main class="wrap">
+  <div class="box" id="app">
+    <!-- intro -->
+    <section id="s-intro" class="fade">
+      <div class="facts"><div><b>15</b><span>savol</span></div><div><b>30</b><span>daqiqa</span></div><div><b>0</b><span>so'm</span></div></div>
+      <ul class="secs">
+        <li><b>I</b><div>Poydevor<small>1–5 savol: amallar, kasr, foiz, tenglama</small></div></li>
+        <li><b>II</b><div>O'rta daraja<small>6–10 savol: daraja, ildiz, kvadrat tenglama, tengsizlik</small></div></li>
+        <li><b>III</b><div>Sertifikat darajasi<small>11–15 savol: logarifm, progressiya, funksiya, geometriya</small></div></li>
+      </ul>
+      <div class="rules"><b>Qoidalar:</b> kalkulyator ishlatmang. Bilmagan savolni o'tkazib yuboring — taxmin qilmang. Bizga taxminiy emas, haqiqiy darajangiz muhim.</div>
+      <button class="btn btn-b full" id="go">Testni boshlash →</button>
+      <p class="note" id="resume-note"></p>
+    </section>
+    <!-- quiz -->
+    <section id="s-quiz" class="hide">
+      <div class="qhead"><span><span class="sec-tag" id="sec"></span></span><span class="timer" id="timer">30:00</span></div>
+      <div class="bar"><i id="prog"></i></div>
+      <div id="qbox"></div>
+      <div class="nav">
+        <button class="btn btn-g" id="back">← Orqaga</button>
+        <button class="skip" id="skip">Bilmayman — o'tkazib yuborish</button>
+        <button class="btn btn-b" id="next">Keyingisi →</button>
+      </div>
+      <div class="qmap" id="qmap" aria-label="Savollar"></div>
+    </section>
+    <!-- lead -->
+    <section id="s-lead" class="hide">
+      <div class="lead-ic">🎯</div>
+      <h2 style="margin:0 0 6px;color:var(--navy)">Natijangiz tayyor!</h2>
+      <p style="margin:0;color:var(--mute)">Ism va telefoningizni yozing — natijangiz shu zahoti chiqadi, admin esa darajangizga mos yo'lni aytib beradi.</p>
+      <form id="lf" novalidate>
+        <label for="nm">Ism-familiya</label>
+        <input id="nm" autocomplete="name" placeholder="Masalan: Aziza Karimova" maxlength="60" required>
+        <label for="tel">Telefon raqam</label>
+        <div class="ph"><span>+998</span><input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" maxlength="12" required></div>
+        <div class="err" id="err"></div>
+        <button class="btn btn-b full" id="sub" type="submit">Natijani ko'rish →</button>
+        <p class="note">Raqamingiz faqat XMath admini siz bilan bog'lanishi uchun kerak. Hech kimga berilmaydi.</p>
+      </form>
+    </section>
+    <!-- result -->
+    <section id="s-res" class="hide"></section>
+  </div>
+  <div class="foot"><a href="../">xmathonline.github.io</a> · <a href="../sinov/">Sinov darsi</a> · <a href="https://t.me/Xmath_online" target="_blank" rel="noopener">@Xmath_online</a></div>
+</main>
+<canvas id="confetti"></canvas>
+<iframe name="gf" id="gf" class="hide" title="yuborish" aria-hidden="true"></iframe>
+<script>
+(function(){
+var Q=[{"s": 1, "q": "12 − 3 · 4 + 6 : 2 ni hisoblang.", "o": ["3", "9", "21", "39"], "k": "A", "e": 1435612332}, {"s": 1, "q": "<span class=\"fr\"><span>1</span><span>2</span></span> + <span class=\"fr\"><span>1</span><span>3</span></span> ni hisoblang.", "o": ["<span class=\"fr\"><span>2</span><span>5</span></span>", "<span class=\"fr\"><span>1</span><span>6</span></span>", "<span class=\"fr\"><span>5</span><span>6</span></span>", "<span class=\"fr\"><span>2</span><span>3</span></span>"], "k": "C", "e": 721704157}, {"s": 1, "q": "240 ning 25% i nechaga teng?", "o": ["40", "60", "96", "120"], "k": "B", "e": 367208404}, {"s": 1, "q": "3<i>x</i> − 7 = 11 tenglamani yeching.", "o": ["2", "4", "18", "6"], "k": "D", "e": 1286515435}, {"s": 1, "q": "24 va 36 ning eng katta umumiy bo‘luvchisini (EKUB) toping.", "o": ["12", "6", "72", "144"], "k": "A", "e": 1616797393}, {"s": 2, "q": "<span class=\"fr\"><span>2<sup>3</sup> · 2<sup>4</sup></span><span>2<sup>5</sup></span></span> ni hisoblang.", "o": ["2", "8", "4", "16"], "k": "C", "e": 628230575}, {"s": 2, "q": "√<span class=\"ov\">48</span> − √<span class=\"ov\">12</span> ni soddalashtiring.", "o": ["6", "4√<span class=\"ov\">3</span>", "√<span class=\"ov\">6</span>", "2√<span class=\"ov\">3</span>"], "k": "D", "e": 279591129}, {"s": 2, "q": "<i>x</i><sup>2</sup> − 5<i>x</i> + 6 = 0 tenglama ildizlarining yig‘indisini toping.", "o": ["6", "5", "−5", "1"], "k": "B", "e": 304946455}, {"s": 2, "q": "<i>x</i> ≠ 3 bo‘lsa, <span class=\"fr\"><span><i>x</i><sup>2</sup> − 9</span><span><i>x</i> − 3</span></span> ni soddalashtiring.", "o": ["<i>x</i> + 3", "<i>x</i> − 3", "<i>x</i><sup>2</sup> − 3", "3"], "k": "A", "e": 1816749792}, {"s": 2, "q": "2<i>x</i> − 5 &lt; 3 tengsizlikni yeching.", "o": ["(4; +∞)", "(−∞; 1)", "(−∞; 4)", "(1; +∞)"], "k": "C", "e": 1528197034}, {"s": 3, "q": "log<sub>2</sub>32 + log<sub>3</sub>9 ni hisoblang.", "o": ["11", "7", "25", "6"], "k": "B", "e": 1563630058}, {"s": 3, "q": "Arifmetik progressiyada <i>a</i><sub>1</sub> = 3, <i>d</i> = 4 bo‘lsa, <i>a</i><sub>10</sub> ni toping.", "o": ["43", "40", "36", "39"], "k": "D", "e": 1145861752}, {"s": 3, "q": "<i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 4<i>x</i> + 1 funksiyaning eng kichik qiymatini toping.", "o": ["−3", "−4", "1", "2"], "k": "A", "e": 1782125365}, {"s": 3, "q": "√<span class=\"ov\"><i>x</i> + 6</span> = <i>x</i> tenglamani yeching.", "o": ["−2", "−2; 3", "3", "2"], "k": "C", "e": 745427946}, {"s": 3, "q": "Katetlari 6 va 8 bo‘lgan to‘g‘ri burchakli uchburchakka ichki chizilgan aylananing radiusini toping.", "o": ["3", "2", "4", "5"], "k": "B", "e": 1983866001}];
+var FORM="https://docs.google.com/forms/d/e/1FAIpQLSd_NTjRC55oTcob_RcOF4CbINbA0Np0XydJ8ZZt3fca6bc1mA/formResponse";
+var ADMIN="https://t.me/xmath_admin";
+var LIMIT=30*60*1000, KEY="xm_test_v1";
+var st={a:Array(Q.length).fill(null),i:0,t0:null,done:false,lead:null};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.a&&s.a.length===Q.length)st=s}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var SECN=["","I bo'lim · Poydevor","II bo'lim · O'rta daraja","III bo'lim · Sertifikat darajasi"];
+var L="ABCD";
+function view(id){document.body.dataset.v=id;["s-intro","s-quiz","s-lead","s-res"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});$(id).classList.remove("fade");void $(id).offsetWidth;$(id).classList.add("fade");window.scrollTo({top:0,behavior:"smooth"})}
+// src tag: ?src=admin1 etc
+var src=(new URLSearchParams(location.search).get("src")||"").replace(/[^\w\-]/g,"").slice(0,30);
+if(!src){try{var r=document.referrer?new URL(document.referrer).hostname:"";src=r&&r!==location.hostname?r:"to'g'ridan"}catch(e){src="to'g'ridan"}}
+
+var tick=null;
+function left(){return Math.max(0,LIMIT-(Date.now()-st.t0))}
+function fmt(ms){var s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function startTimer(){clearInterval(tick);tick=setInterval(function(){var l=left();$("timer").textContent=fmt(l);$("timer").classList.toggle("low",l<5*60*1000);if(l<=0){clearInterval(tick);finishQuiz()}},500)}
+
+function renderQ(){
+ var q=Q[st.i];
+ $("sec").textContent=SECN[q.s];
+ $("prog").style.width=(st.a.filter(function(x){return x!==null}).length/Q.length*100)+"%";
+ var h='<div class="qn">'+(st.i+1)+'-savol / '+Q.length+'</div><div class="qt">'+q.q+'</div><div class="ops">';
+ q.o.forEach(function(o,k){h+='<button class="op'+(st.a[st.i]===L[k]?' sel':'')+'" data-k="'+L[k]+'"><span class="l">'+L[k]+'</span><span>'+o+'</span></button>'});
+ $("qbox").innerHTML=h+'</div>';
+ $("qbox").classList.remove("fade");void $("qbox").offsetWidth;$("qbox").classList.add("fade");
+ $("back").style.visibility=st.i?"visible":"hidden";
+ $("next").textContent=st.i===Q.length-1?"Yakunlash ✓":"Keyingisi →";
+ $("next").disabled=st.a[st.i]===null||st.a[st.i]==="-";
+ if(st.a[st.i]==="-")$("next").disabled=false;
+ var m="";Q.forEach(function(_,k){var v=st.a[k];m+='<button data-j="'+k+'" class="'+(v!==null?"done ":"")+(k===st.i?"cur":"")+'" aria-label="'+(k+1)+'-savol">'+(k+1)+'</button>'});
+ $("qmap").innerHTML=m;
+}
+$("qbox").addEventListener("click",function(e){var b=e.target.closest(".op");if(!b)return;st.a[st.i]=b.dataset.k;save();renderQ();setTimeout(function(){if(st.i<Q.length-1){st.i++;save();renderQ()}},280)});
+$("qmap").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.i=+b.dataset.j;save();renderQ()});
+$("back").onclick=function(){if(st.i>0){st.i--;save();renderQ()}};
+$("skip").onclick=function(){st.a[st.i]="-";save();if(st.i<Q.length-1){st.i++;save();renderQ()}else finishQuiz()};
+$("next").onclick=function(){if(st.i<Q.length-1){st.i++;save();renderQ()}else finishQuiz()};
+$("go").onclick=function(){if(!st.t0){st.t0=Date.now();save()}view("s-quiz");renderQ();startTimer()};
+
+function finishQuiz(){
+ var empty=st.a.map(function(v,k){return v===null?k+1:null}).filter(Boolean);
+ if(empty.length&&left()>0&&!confirm(empty.length+" ta savolga javob berilmagan ("+empty.join(", ")+"). Testni yakunlaymizmi?"))return;
+ st.a=st.a.map(function(v){return v===null?"-":v});clearInterval(tick);st.done=true;save();
+ if(st.lead)showResult();else view("s-lead");
+}
+function score(){var s=[0,0,0,0],t=0,sk=[];Q.forEach(function(q,k){if(st.a[k]===q.k){s[q.s]++;t++}else if(st.a[k]==="-")sk.push(k+1)});return{t:t,s:s,sk:sk}}
+function level(r){
+ if(r.s[1]<4)return{n:"1-bosqich · Poydevor",h:"Poydevordan boshlaymiz",p:"Asosiy amallar, kasr, foiz va tenglamalar hali mustahkam emas. Fundamental kursini boshidan boshlasangiz, keyingi mavzular ancha oson bo'ladi.",c:"Fundamental — 1-bosqichdan"};
+ if(r.s[2]<4)return{n:"2-bosqich · O'rta daraja",h:"Poydevor bor — endi o'rta daraja",p:"Asoslarni bilasiz. Daraja, ildiz, kvadrat tenglama va tengsizliklarni mustahkamlash kerak — shu bosqichdan boshlaymiz.",c:"Fundamental — o'rta bosqich"};
+ if(r.s[3]<4)return{n:"3-bosqich · Sertifikatga tayyorgarlik",h:"Yaxshi natija! Sertifikat mavzulari qoldi",p:"Maktab dasturini yaxshi bilasiz. Logarifm, progressiya, funksiya va geometriya — Advanced kursida sertifikat darajasiga olib chiqamiz.",c:"Advanced kursi"};
+ return{n:"4-bosqich · Sertifikat darajasi",h:"Zo'r! Siz sertifikat darajasidasiz",p:"Endi mock testlar va xatolar tahlili bilan A / A+ ga chiqish strategiyasi kerak.",c:"Mock testlar + tahlil"};
+}
+function submitLead(r,lv){
+ var meta=st.lead.tel+" · sayt-test "+r.t+"/15 · "+lv.n+(r.sk.length?" · o'tkazildi: "+r.sk.join(","):"")+" · manba: "+src;
+ var p=new URLSearchParams();p.append("entry.1589271333",st.lead.nm);p.append("entry.37694528",meta);
+ Q.forEach(function(q,k){var v=st.a[k];if(v==="-"||v===null){v=L[(L.indexOf(q.k)+1)%4]}p.append("entry."+q.e,v)});
+ try{fetch(FORM,{method:"POST",mode:"no-cors",body:p}).catch(function(){})}catch(e){}
+}
+$("tel").addEventListener("input",function(){var d=this.value.replace(/\D/g,"").slice(0,9);this.value=d.replace(/^(\d{0,2})(\d{0,3})(\d{0,2})(\d{0,2}).*/,function(_,a,b,c,e){return[a,b,c,e].filter(Boolean).join(" ")})});
+$("lf").addEventListener("submit",function(e){e.preventDefault();
+ var nm=$("nm").value.trim().replace(/\s+/g," "),d=$("tel").value.replace(/\D/g,"");
+ if(nm.length<3){$("err").textContent="Ism-familiyangizni yozing.";return}
+ if(d.length!==9){$("err").textContent="Telefon raqamni to'liq yozing: 9 ta raqam (masalan 90 123 45 67).";return}
+ $("err").textContent="";$("sub").disabled=true;
+ st.lead={nm:nm,tel:"+998 "+d.replace(/^(\d\d)(\d{3})(\d\d)(\d\d)$/,"$1 $2 $3 $4")};
+ var r=score(),lv=level(r);
+ if(!st.sent){submitLead(r,lv);st.sent=true}
+ save();showResult();
+});
+function showResult(){
+ var r=score(),lv=level(r),pct=Math.round(r.t/15*100),C=2*Math.PI*64;
+ var col=r.t>=12?"#16a05a":r.t>=8?"#3D5AA8":r.t>=4?"#d9a521":"#d64545";
+ var chips=Q.map(function(q,k){var v=st.a[k];return'<span class="'+(v===q.k?"y":v==="-"?"s":"n")+'">'+(k+1)+'</span>'}).join("");
+ var msg="Assalomu alaykum! Saytda daraja testini yechdim.\nIsm: "+st.lead.nm+"\nNatija: "+r.t+"/15 ("+lv.n+")\nKursga yozilmoqchiman.";
+ var tg=ADMIN+"?text="+encodeURIComponent(msg);
+ $("s-res").innerHTML=
+ '<div class="sent">✅<div><b>Natijangiz adminga yuborildi.</b> Admin 2 soat ichida siz bilan bog\'lanadi. Tezroq javob kerak bo\'lsa — pastdagi tugma orqali yozing.</div></div>'+
+ '<div class="res-top"><div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="64" fill="none" stroke="#e9effb" stroke-width="14"/><circle id="rg" cx="75" cy="75" r="64" fill="none" stroke="'+col+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" style="transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1)"/></svg><div class="c"><div><b id="sc">0</b><small>15 dan · '+pct+'%</small></div></div></div>'+
+ '<div><span class="lvl">'+lv.n+'</span><h2>'+lv.h+'</h2><p>'+st.lead.nm+', natijangiz bo\'limlar bo\'yicha:</p></div></div>'+
+ '<div class="sbars">'+[1,2,3].map(function(s){var c=["","#d9a521","#3D5AA8","#16a05a"][s];return'<div class="sb"><span>'+["","Poydevor","O\'rta daraja","Sertifikat"][s]+'</span><div class="t"><i data-w="'+(r.s[s]/5*100)+'" style="background:'+c+'"></i></div><b>'+r.s[s]+'/5</b></div>'}).join("")+'</div>'+
+ '<div class="chips">'+chips+'</div><p class="legend">🟩 to\'g\'ri · 🟥 xato · ⬜ o\'tkazilgan. Xatolaringizni admin yoki ustoz tushuntirib beradi.</p>'+
+ '<div class="rec"><h3>Sizga mos yo\'l: '+lv.c+'</h3><p>'+lv.p+'</p></div>'+
+ '<div class="acts"><a class="btn btn-b" href="'+tg+'" target="_blank" rel="noopener">✉️ Adminga yozish — natijam bilan</a><a class="btn btn-n" href="../sinov/">▶ Sinov darsini ko\'rish</a><a class="btn btn-g" href="../#natijalar">🏆 O\'quvchilarimiz natijalari</a></div>'+
+ '<p class="note" style="text-align:center"><button class="skip" id="again">Testni qaytadan yechish</button></p>';
+ view("s-res");
+ requestAnimationFrame(function(){setTimeout(function(){var g=$("rg");if(g)g.style.strokeDashoffset=C*(1-r.t/15);document.querySelectorAll(".sb i").forEach(function(i){i.style.width=i.dataset.w+"%"});
+  var t0=performance.now();(function up(t){var q=Math.min(1,(t-t0)/1100);$("sc").textContent=Math.round(r.t*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(up)})(t0);
+  if(r.t>=8)confetti();},120)});
+ $("again").onclick=function(){if(!confirm("Javoblaringiz o'chadi. Qaytadan boshlaymizmi?"))return;var lead=st.lead;st={a:Array(Q.length).fill(null),i:0,t0:null,done:false,lead:lead,sent:false};save();view("s-intro")};
+}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var c=$("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;var P=[],cols=["#3D5AA8","#f2c14e","#16a05a","#7fa2ff","#ffffff","#d64545"];for(var k=0;k<140;k++)P.push({x:c.width/2+(Math.random()-.5)*120,y:c.height*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,s:Math.random()*7+4,r:Math.random()*6,c:cols[k%6]});var t0=performance.now();(function f(t){x.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(t-t0<2600)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})(t0)}
+// resume
+if(st.done&&st.lead){showResult()}
+else if(st.done){view("s-lead")}
+else if(st.t0&&left()>0){$("resume-note").textContent="Testni avval boshlagansiz — davom ettirishingiz mumkin.";$("go").textContent="Davom ettirish →"}
+else if(st.t0){st.a=st.a.map(function(v){return v===null?"-":v});st.done=true;save();view("s-lead")}
+})();
+</script>
+</body>
+</html>
