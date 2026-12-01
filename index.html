@@ -4,9 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XMath Online — Matematikani noldan Milliy sertifikatgacha</title>
-<meta name="description" content="Xadjayev Math onlayn kursi: matematikani noldan Milliy sertifikatgacha. 9 o'quvchi 100% natija, oktabr 2026: 27 tadan 27 tasi sertifikat oldi.">
-<meta property="og:title" content="XMath Online — Matematikani noldan Milliy sertifikatgacha">
-<meta property="og:image" content="c111.jpg">
+<meta name="description" content="69 o'quvchimiz Milliy sertifikat oldi, 9 tasi 100%. Xadjayev Math tizimi endi onlayn: bepul daraja testi, sinov darsi va kursga yozilish.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XMath Online">
+<meta property="og:title" content="XMath Online — 69 o'quvchimiz Milliy sertifikat oldi">
+<meta property="og:description" content="Matematikani noldan sertifikatgacha. Bepul daraja testi va sinov darsi.">
+<meta property="og:url" content="https://xmathonline.github.io/">
+<meta property="og:image" content="https://xmathonline.github.io/og-main.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A2A5B">
+<link rel="icon" href="favicon.png">
 <style>
 :root{--navy:#0A2A5B;--navy2:#0f3672;--blue:#3D5AA8;--sky:#e9effb;--ink:#14213d;--mute:#5b6680;--line:#e2e8f3;--ok:#127a3e;--r:18px}
 *{box-sizing:border-box;min-width:0}
@@ -167,27 +175,69 @@ footer a{color:#dbe4f7}
 .mcta{display:none}
 @media(max-width:760px){.mcta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:30}.mcta a{width:100%}body{padding-bottom:76px}}
 
-/* ===== v3 wow layer ===== */
-.hero{position:relative;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:-20%;z-index:-1;background:
- radial-gradient(40% 50% at 15% 20%,rgba(91,123,213,.55),transparent 70%),
- radial-gradient(35% 45% at 85% 30%,rgba(61,90,168,.6),transparent 70%),
- radial-gradient(45% 50% at 60% 100%,rgba(16,58,130,.8),transparent 70%);
+.brand{position:relative;display:inline-block;line-height:0}
+.brand img{height:36px;width:auto;display:block}
+.brand .shine{position:absolute;inset:0;-webkit-mask:url(logo-white.svg) center/contain no-repeat;mask:url(logo-white.svg) center/contain no-repeat;
+ background:linear-gradient(105deg,transparent 35%,rgba(160,190,255,.95) 50%,transparent 65%);background-size:300% 100%;animation:lgshine 7s ease-in-out infinite}
+@keyframes lgshine{0%,55%{background-position:120% 0}85%,100%{background-position:-20% 0}}
+@media(prefers-reduced-motion:reduce){.brand .shine{display:none}}
+
+/* ===== v4 ===== */
+header nav a.on{color:#fff;font-weight:700}
+.hero{position:relative;isolation:isolate;padding:58px 0 70px}
+.hero:before{content:"";position:absolute;inset:-20%;z-index:-2;background:
+ radial-gradient(40% 50% at 12% 18%,rgba(91,123,213,.5),transparent 70%),
+ radial-gradient(35% 45% at 88% 35%,rgba(61,90,168,.65),transparent 70%),
+ radial-gradient(45% 50% at 55% 105%,rgba(16,58,130,.85),transparent 70%);
  animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(4%,-3%) rotate(6deg) scale(1.08)}}
-.hero .grid{grid-template-columns:1.1fr .9fr}
-.hero h1 .hl{background:linear-gradient(90deg,#fff,#a9c1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.portrait{position:relative;max-width:420px;margin-left:auto}
-.portrait .ph{border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);border:4px solid rgba(255,255,255,.18);aspect-ratio:1/1}
-.portrait .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.portrait .who{position:absolute;left:18px;bottom:18px;background:rgba(10,42,91,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);padding:10px 14px;border-radius:14px}
-.portrait .who b{display:block;font-size:16px}.portrait .who span{font-size:12.5px;color:#cdd8f0}
-.chip{position:absolute;background:#fff;color:var(--navy);border-radius:16px;padding:10px 14px;box-shadow:0 18px 40px rgba(0,0,0,.28);animation:float 5s ease-in-out infinite}
-.chip b{display:block;font-size:26px;line-height:1;letter-spacing:-.02em}.chip span{font-size:12px;color:var(--mute)}
-.chip.c1{top:-18px;left:-34px}.chip.c2{top:38%;right:-30px;animation-delay:-1.6s}.chip.c3{bottom:-22px;right:30px;animation-delay:-3.1s}
-@keyframes float{50%{transform:translateY(-10px)}}
-@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}.portrait{margin:10px auto 0;max-width:330px}.chip.c1{left:-8px}.chip.c2{right:-8px}}
-/* marquee */
+.xbg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.xm{position:absolute;right:-4%;top:50%;width:min(64vw,780px);aspect-ratio:446/370;transform:translateY(-50%);
+ -webkit-mask:url(x-mark.svg) center/contain no-repeat;mask:url(x-mark.svg) center/contain no-repeat;
+ background:linear-gradient(110deg,rgba(255,255,255,.06) 35%,rgba(170,195,255,.42) 48%,rgba(255,255,255,.06) 60%);background-size:260% 100%;
+ animation:xshine 7s linear infinite,xfloat 14s ease-in-out infinite}
+@keyframes xshine{from{background-position:130% 0}to{background-position:-30% 0}}
+@keyframes xfloat{50%{transform:translateY(-53%) rotate(-3deg) scale(1.03)}}
+.hero .grid{grid-template-columns:1.05fr .95fr;gap:36px}
+.kick{display:inline-flex;align-items:center;gap:9px}
+.kick .dot{width:9px;height:9px;border-radius:50%;background:#46e08a;box-shadow:0 0 0 0 rgba(70,224,138,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(70,224,138,0)}100%{box-shadow:0 0 0 0 rgba(70,224,138,0)}}
+.hero h1{font-size:50px;line-height:1.05}
+.hero h1 .hl{display:block;background:linear-gradient(90deg,#fff,#a9c1ff 60%,#7fa2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.trust span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;font-size:13.5px;color:#d6e0f5}
+.trust b{color:#fff;font-size:15px}
+/* spotlight */
+.spot{position:relative;max-width:400px;width:100%;margin-left:auto}
+.spot-h{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#c9d5ef;margin-bottom:12px}
+.live{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.live i{width:8px;height:8px;border-radius:50%;background:#46e08a;animation:pulse 1.8s infinite}
+.stack{position:relative;height:470px;touch-action:pan-y;cursor:pointer}
+.sc{position:absolute;left:50%;top:0;width:330px;margin-left:-165px;background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;
+ box-shadow:0 30px 60px rgba(0,0,0,.38);opacity:0;transform:translateY(40px) scale(.86);pointer-events:none;
+ transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s}
+.sc .im{height:330px;overflow:hidden;background:#f2efe4}
+.sc .im img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.sc .in{position:relative;display:flex;align-items:center;gap:12px;padding:16px 16px 18px}
+.sc .pn{flex:1;min-width:0}.sc .pn b{display:block;font-size:17px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sc .pn small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc em{flex:none;font-style:normal;font-weight:800;font-size:27px;letter-spacing:-.02em;color:var(--navy)}
+.sc em.gold{background:linear-gradient(90deg,#b07a12,#f2c14e,#b07a12);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc .lvb{background:linear-gradient(135deg,#3D5AA8,#0A2A5B);color:#fff;font-weight:800;font-size:14px;border-radius:11px;padding:7px 10px}
+.sc.p0{opacity:1;transform:none;z-index:5;pointer-events:auto}
+.sc.p1{opacity:.9;transform:translate(34px,16px) rotate(6deg) scale(.93);z-index:4;filter:brightness(.78)}
+.sc.p2{opacity:.7;transform:translate(-34px,26px) rotate(-7deg) scale(.88);z-index:3;filter:brightness(.6)}
+.sc.out{opacity:0;transform:translate(-120%,-20px) rotate(-16deg);z-index:6}
+.sc.p0 .im img{animation:kb 4s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.sc.p0:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:250% 100%;animation:sweep 1.2s .35s ease-out both;pointer-events:none}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-30% 0}}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.3);transition:all .3s}
+.dots i.on{width:22px;background:#fff}
+@media(max-width:520px){.hero .ctas .btn{flex:1 1 100%}}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:36px}.spot{margin:18px auto 0}.stack{height:440px}.sc{width:300px;margin-left:-150px}.sc .im{height:300px}
+ .xm{right:auto;left:50%;top:4%;width:110vw;transform:translateX(-50%);animation:xshine 7s linear infinite;opacity:.45}}
+/* marquee wall (from v3) */
 .wall{background:radial-gradient(80% 60% at 50% 0,#163f86,#0A2A5B 70%);color:#fff;padding:72px 0 60px;overflow:hidden}
 .wall h2{color:#fff}.wall .lead{color:#c9d5ef}.wall .eyebrow{color:#9fb6ee}
 .marq{display:flex;gap:18px;width:max-content;animation:mq 60s linear infinite;padding:10px 0}
@@ -205,44 +255,51 @@ footer a{color:#dbe4f7}
 .cc .lvb{position:absolute;top:-16px;right:12px;background:linear-gradient(135deg,#3D5AA8,#0A2A5B);color:#fff;font-weight:800;font-size:13px;border-radius:10px;padding:5px 9px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
 .wall .bigs div{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)}
 .wall .bigs b{color:#fff}.wall .bigs span{color:#c9d5ef}
-.wall .wrap{position:relative}
-/* reveal */
+/* test banner */
+.tb{padding:56px 0}
+.tbox{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:linear-gradient(135deg,#eef3ff,#dfe8ff);border:1px solid #cfdaf6;border-radius:26px;padding:34px 36px;position:relative;overflow:hidden}
+.tbox:after{content:"";position:absolute;right:-60px;bottom:-70px;width:260px;aspect-ratio:446/370;-webkit-mask:url(x-mark.svg) center/contain no-repeat;mask:url(x-mark.svg) center/contain no-repeat;background:#3D5AA8;opacity:.09}
+.tbox h2{margin:6px 0 8px}.tbox p{margin:0;color:var(--mute);max-width:560px}
+.tbox .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tbox .chips span{background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--navy);border:1px solid #cfdaf6}
+@media(max-width:760px){.tbox{grid-template-columns:1fr;padding:26px 22px}}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
-/* team photos */
 .av{flex:0 0 96px!important;height:96px!important;padding:0;overflow:hidden;border:3px solid var(--sky)}
 .av img{width:100%;height:100%;object-fit:cover}
+.mcta{gap:8px}.mcta a{flex:1}
+@media(max-width:760px){.mcta{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a href="#top" aria-label="XMath Online"><img src="logo.png" alt="XMath Online"></a>
+    <a class="brand" href="./" aria-label="XMath Online — bosh sahifa"><img src="logo-white.svg" alt="XMath Online" width="105" height="36"><i class="shine" aria-hidden="true"></i></a>
     <nav>
-      <a href="#natijalar">Natijalar</a><a href="#qanday">Kurs qanday o'tadi</a><a href="#sinov">Sinov darsi</a><a href="#savollar">Savollar</a>
-      <a class="hcta" href="https://t.me/xmath_admin?text=Assalomu%20alaykum!%20Sayt%20orqali%20yozyapman%2C%20kurs%20haqida%20bilmoqchiman" target="_blank" rel="noopener">Yozilish</a>
+      <a href="#natijalar">Natijalar</a><a href="sinov/">Sinov darsi</a><a href="test/">Daraja testi</a><a href="#savollar">Savollar</a>
+      <a class="hcta" href="https://t.me/xmath_admin?text=Assalomu%20alaykum%21%20Sayt%20orqali%20yozyapman%2C%20XMath%20Online%20kursi%20haqida%20bilmoqchiman." target="_blank" rel="noopener">Yozilish</a>
     </nav>
   </div>
 </header>
 
 <div class="hero" id="top">
+  <div class="xbg" aria-hidden="true"><i class="xm"></i></div>
   <div class="wrap grid">
     <div class="rv">
-      <span class="kick">🎓 Xadjayev Math — 2019-yildan beri</span>
-      <h1>Matematikani noldan — <span class="hl">Milliy sertifikatgacha.</span> Endi onlayn.</h1>
-      <p class="sub">Nurafshondagi Xadjayev Math o'quv markazining tizimi, o'z darsliklari va ustoz nazorati — endi O'zbekistonning istalgan joyidan, telefoningizda.</p>
+      <span class="kick"><i class="dot"></i>Oktabr 2026: 27 o'quvchidan 27 tasi sertifikat oldi</span>
+      <h1>69 o'quvchimiz Milliy sertifikat oldi. <span class="hl">Navbatdagisi — siz.</span></h1>
+      <p class="sub">Matematikani noldan sertifikatgacha olib boradigan Xadjayev Math tizimi — endi onlayn. O'z darsliklarimiz, har hafta nazorat, natija raqamda.</p>
       <div class="ctas">
-        <a class="btn btn-w" href="#sinov">▶ Bepul sinov darsini ko'rish</a>
-        <a class="btn btn-o" href="https://t.me/xmath_admin?text=Assalomu%20alaykum!%20Sayt%20orqali%20yozyapman%2C%20kurs%20haqida%20bilmoqchiman" target="_blank" rel="noopener">✉️ Adminga yozish</a>
+        <a class="btn btn-w" href="test/">🧪 Darajamni bepul aniqlash</a>
+        <a class="btn btn-o" href="sinov/">▶ Sinov darsini ko'rish</a>
       </div>
+      <div class="trust"><span><b>9 ta</b> 100% natija</span><span><b>43</b> OTMga kirdi</span><span><b>2019</b>-yildan beri</span></div>
     </div>
-    <div class="portrait rv">
-      <div class="ph"><img src="dilhayot.jpg" alt="Dilhayot Xadjayev" width="560" height="560"></div>
-      <div class="who"><b>Dilhayot Xadjayev</b><span>Xadjayev Math asoschisi</span></div>
-      <div class="chip c1"><b>27/27</b><span>oktabr 2026</span></div>
-      <div class="chip c2"><b>9 ta</b><span>100% natija</span></div>
-      <div class="chip c3"><b>450+</b><span>o'quvchi</span></div>
+    <div class="spot" aria-roledescription="carousel" aria-label="O'quvchilarimiz natijalari">
+      <div class="spot-h"><span class="live"><i></i>Haqiqiy sertifikatlar</span><span class="cnt" aria-live="polite">1 / 14</span></div>
+      <div class="stack" id="stack"><article class="sc" data-r="100%"><div class="im"><img src="c111.jpg" alt="Komil Yu. — Milliy sertifikat, 100%" width="440" height="620"></div><div class="in"><span class="lvb">A+</span><div class="pn"><b>Komil Yu.</b><small>Milliy sertifikat · Mart 2026</small></div><em class="gold">100%</em></div></article><article class="sc" data-r="100%"><div class="im"><img src="c142.jpg" alt="Xilolaxon M. — Milliy sertifikat, 100%" width="440" height="620"></div><div class="in"><span class="lvb">A+</span><div class="pn"><b>Xilolaxon M.</b><small>Milliy sertifikat · Oktabr 2026</small></div><em class="gold">100%</em></div></article><article class="sc" data-r="97,9%"><div class="im"><img src="c108.jpg" alt="Asror B. — Milliy sertifikat, 97,9%" width="440" height="620"></div><div class="in"><span class="lvb">B+</span><div class="pn"><b>Asror B.</b><small>Milliy sertifikat · Yanvar 2026</small></div><em class="">97,9%</em></div></article><article class="sc" data-r="100%"><div class="im"><img src="c112.jpg" alt="Asliddin M. — Milliy sertifikat, 100%" width="440" height="620" loading="lazy"></div><div class="in"><span class="lvb">A</span><div class="pn"><b>Asliddin M.</b><small>Milliy sertifikat · Mart 2026</small></div><em class="gold">100%</em></div></article><article class="sc" data-r="100%"><div class="im"><img src="c146.jpg" alt="Farrux S. — Milliy sertifikat, 100%" width="440" height="620" loading="lazy"></div><div class="in"><span class="lvb">A+</span><div class="pn"><b>Farrux S.</b><small>Milliy sertifikat · Oktabr 2026</small></div><em class="gold">100%</em></div></article><article class="sc" data-r="730/800"><div class="im"><img src="c59.jpg" alt="Raximjon T. — SAT Math, 730/800" width="440" height="620" loading="lazy"></div><div class="in"><span class="lvb">SAT</span><div class="pn"><b>Raximjon T.</b><small>SAT Math · SAT Math</small></div><em class="">730/800</em></div></article><article class="sc" data-r="100%"><div class="im"><img src="c113.jpg" alt="Muzaffar T. — Milliy sertifikat, 100%" width="440" height="620" loading="lazy"></div><div class="in"><span class="lvb">A</span><div class="pn"><b>Muzaffar T.</b><small>Milliy sertifikat · Mart 2026</small></div><em class="gold">100%</em></div></article><article class="sc" data-r="97,7%"><div class="im"><img src="c116.jpg" alt="Asilbek A. — Milliy sertifikat, 97,7%" width="440" height="620" loading="lazy"></div><div class="in"><span class="lvb">B+</span><div class="pn"><b>Asilbek A.</b><small>Milliy sertifikat · Mart 2026</small></div><em class="">97,7%</em></div></article><article class="sc" data-r="100%"><div class="im"><img src="c151.jpg" alt="Bekpo'lat M. — Milliy sertifikat, 100%" width="440" height="620" loading="lazy"></div><div class="in"><span class="lvb">A</span><div class="pn"><b>Bekpo'lat M.</b><small>Milliy sertifikat · Oktabr 2026</small></div><em class="gold">100%</em></div></article><article class="sc" data-r="169,5"><div class="im"><img src="c172.jpg" alt="Asror B. — DTM natijasi, 169,5" width="440" height="620" loading="lazy"></div><div class="in"><span class="lvb">DTM</span><div class="pn"><b>Asror B.</b><small>DTM natijasi · DTM 2026</small></div><em class="">169,5</em></div></article><article class="sc" data-r="100%"><div class="im"><img src="c114.jpg" alt="Saidjon D. — Milliy sertifikat, 100%" width="440" height="620" loading="lazy"></div><div class="in"><span class="lvb">A</span><div class="pn"><b>Saidjon D.</b><small>Milliy sertifikat · Mart 2026</small></div><em class="gold">100%</em></div></article><article class="sc" data-r="93,3%"><div class="im"><img src="c99.jpg" alt="Dilxumor Q. — Milliy sertifikat, 93,3%" width="440" height="620" loading="lazy"></div><div class="in"><span class="lvb">B+</span><div class="pn"><b>Dilxumor Q.</b><small>Milliy sertifikat · Noyabr 2025</small></div><em class="">93,3%</em></div></article><article class="sc" data-r="100%"><div class="im"><img src="c115.jpg" alt="Dilnoza A. — Milliy sertifikat, 100%" width="440" height="620" loading="lazy"></div><div class="in"><span class="lvb">A</span><div class="pn"><b>Dilnoza A.</b><small>Milliy sertifikat · Mart 2026</small></div><em class="gold">100%</em></div></article><article class="sc" data-r="91,4%"><div class="im"><img src="c153.jpg" alt="Asilbek O. — Milliy sertifikat, 91,4%" width="440" height="620" loading="lazy"></div><div class="in"><span class="lvb">B</span><div class="pn"><b>Asilbek O.</b><small>Milliy sertifikat · Oktabr 2026</small></div><em class="">91,4%</em></div></article></div>
+      <div class="dots" id="dots"></div>
     </div>
   </div>
 </div>
@@ -257,7 +314,7 @@ footer a{color:#dbe4f7}
 </div>
 
 <section class="wall" id="natijalar">
-  <div class="wrap rv">
+  <div class="wrap">
     <div class="eyebrow">Natijalar</div>
     <h2>Natijalar tasodif emas — bu tizim</h2>
     <p class="lead">Haqiqiy sertifikatlar. Har bir natija Telegram kanalimizda e'lon qilingan.</p>
@@ -279,8 +336,22 @@ footer a{color:#dbe4f7}
   </div>
 </section>
 
+<section class="tb">
+  <div class="wrap">
+    <div class="tbox">
+      <div>
+        <div class="eyebrow">Bepul · shu saytning o'zida</div>
+        <h2>Avval darajangizni bilib oling</h2>
+        <p>15 ta savol, 30 daqiqa. Testni yechasiz, natijangiz va qaysi bosqichdan boshlash kerakligi darhol chiqadi. Admin sizga mos yo'lni aytadi.</p>
+        <div class="chips"><span>I. Poydevor</span><span>II. O'rta daraja</span><span>III. Sertifikat darajasi</span></div>
+      </div>
+      <a class="btn btn-b" href="test/">Testni boshlash →</a>
+    </div>
+  </div>
+</section>
+
 <section class="alt" id="osish">
-  <div class="wrap rv">
+  <div class="wrap">
     <div class="two">
       <div class="panel">
         <h3>Har yili ko'proq</h3>
@@ -303,10 +374,10 @@ footer a{color:#dbe4f7}
 </section>
 
 <section id="biz">
-  <div class="wrap rv">
+  <div class="wrap">
     <div class="eyebrow">Biz kimmiz</div>
     <h2>Oflayn markazda sinalgan tizim — onlayn formatda</h2>
-    <p class="lead">Xadjayev Math — Nurafshon shahridagi matematika o'quv markazi. 7 yildan beri o'quvchilarni maktab matematikasidan Milliy sertifikatgacha olib boramiz. XMath Online — shu markazning tizimini butun respublikaga olib chiqish.</p>
+    <p class="lead">Xadjayev Math — Nurafshon shahridagi matematika o'quv markazi. 2019-yildan beri o'quvchilarni maktab matematikasidan Milliy sertifikatgacha olib boramiz. XMath Online — shu markazning tizimini butun respublikaga olib chiqish.</p>
     <div class="cards">
       <div class="card"><div class="ic">📘</div><h3>O'z darsliklarimiz</h3><p>Fundamental (noldan) va Advanced darsliklari — markazimiz ustozlari tomonidan yozilgan, har mavzu misollar bilan.</p></div>
       <div class="card"><div class="ic">🧪</div><h3>Daraja testi bilan boshlanadi</h3><p>Avval bepul test: qaysi mavzular bo'sh, qayerdan boshlash kerak — shundan keyin yo'l xaritangiz tuziladi.</p></div>
@@ -321,7 +392,7 @@ footer a{color:#dbe4f7}
     <h2>4 qadam: testdan sertifikatgacha</h2>
     <p class="lead">Hammasi telefon orqali. Darslarni o'zingizga qulay vaqtda ko'rasiz, lekin nazorat har hafta bo'ladi.</p>
     <div class="steps">
-      <div class="step"><h3>Bepul daraja testi</h3><p>Testni yechasiz — natijangiz bo'yicha qaysi mavzudan boshlash aniq bo'ladi. <a href="https://t.me/Xmath_online/109" target="_blank" rel="noopener">Testni yechish →</a></p></div>
+      <div class="step"><h3>Bepul daraja testi</h3><p>Testni yechasiz — natijangiz bo'yicha qaysi mavzudan boshlash aniq bo'ladi. <a href="test/">Testni yechish →</a></p></div>
       <div class="step"><h3>Yo'l xaritasi</h3><p>Admin natijangizni ko'rib chiqadi va sizga mos guruh va tarifni aytadi.</p></div>
       <div class="step"><h3>Darslar va mashqlar</h3><p>Video dars, konspekt (PDF) va mustaqil ish. Javoblaringiz tekshiriladi, xatolar tushuntiriladi.</p></div>
       <div class="step"><h3>Nazorat va natija</h3><p>Haftalik test va ustoz nazorati. Maqsad — Milliy sertifikat imtihonida yuqori daraja.</p></div>
@@ -333,7 +404,7 @@ footer a{color:#dbe4f7}
   <div class="wrap video">
     <div>
       <div class="vbox" style="padding:0;background:#0A2A5B"><iframe src="https://www.youtube-nocookie.com/embed/79mo9zbcXHI?rel=0&modestbranding=1" title="XMath Online — sinov darsi" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-      <p style="margin:10px 0 0;font-size:14px;color:var(--mute)">Video ochilmasa: <a href="https://youtu.be/79mo9zbcXHI" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">YouTube'da ko'rish →</a></p>
+      <p style="margin:10px 0 0;font-size:14px;color:var(--mute)">Alohida sahifada ko'rish: <a href="sinov/" style="color:var(--blue);font-weight:600">xmathonline.github.io/sinov →</a></p>
     </div>
     <div>
       <div class="eyebrow">Bepul sinov darsi</div>
@@ -377,12 +448,12 @@ footer a{color:#dbe4f7}
 
 
 <section id="ustozlar">
-  <div class="wrap rv">
+  <div class="wrap">
     <div class="eyebrow">Ustozlar</div>
     <h2>Darslarni kim o'tadi</h2>
     <div class="team">
-      <div class="person"><div class="av"><img src="dilhayot.jpg" alt="Dilhayot Xadjayev"></div><div><h3>Dilhayot Xadjayev</h3><div class="role">Xadjayev Math asoschisi</div><p>2019-yilda markazni ochgan, Fundamental va Advanced darsliklari muallifi.</p></div></div>
-      <div class="person"><div class="av"><img src="bekzod.jpg" alt="Bekzod"></div><div><h3>Bekzod</h3><div class="role">Ustozlar ustozi, XMath Online rahbari</div><p>Markazning eng tajribali ustozi: ustozlarni tayyorlaydi va onlayn kursni boshqaradi.</p></div></div>
+      <div class="person"><div class="av"><img src="dilhayot.jpg" alt="Dilhayot Xadjayev" loading="lazy"></div><div><h3>Dilhayot Xadjayev</h3><div class="role">Xadjayev Math asoschisi</div><p>2019-yilda markazni ochgan, Fundamental va Advanced darsliklari muallifi.</p></div></div>
+      <div class="person"><div class="av"><img src="bekzod.jpg" alt="Bekzod" loading="lazy"></div><div><h3>Bekzod</h3><div class="role">Ustozlar ustozi, XMath Online rahbari</div><p>Markazning eng tajribali ustozi: ustozlarni tayyorlaydi va onlayn kursni boshqaradi.</p></div></div>
     </div>
   </div>
 </section>
@@ -405,29 +476,51 @@ footer a{color:#dbe4f7}
     <p>Bepul daraja testini yeching yoki adminga yozing. 15 daqiqada javob beramiz.</p>
     <div class="ctas">
       <a class="btn btn-w" href="https://t.me/xmath_admin?text=Assalomu%20alaykum!%20Sayt%20orqali%20yozyapman%2C%20kurs%20haqida%20bilmoqchiman" target="_blank" rel="noopener">✉️ Adminga yozish</a>
-      <a class="btn btn-o" href="https://t.me/Xmath_online/109" target="_blank" rel="noopener">🧪 Bepul daraja testi</a>
+      <a class="btn btn-o" href="test/">🧪 Bepul daraja testi</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <img src="data:image/png;base64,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" alt="XMath Online">
+    <img src="logo-white.svg" width="105" height="36" alt="XMath Online">
     <div>Telegram kanal: <a href="https://t.me/Xmath_online" target="_blank" rel="noopener">@Xmath_online</a> · Kursga yozilish: <a href="https://t.me/xmath_admin" target="_blank" rel="noopener">@xmath_admin</a> · Instagram: <a href="https://www.instagram.com/xmath_uz/" target="_blank" rel="noopener">@xmath_uz</a></div>
     <div>© 2026 Xadjayev Math</div>
   </div>
 </footer>
 
 
-<div class="mcta"><a class="btn btn-b" href="https://t.me/xmath_admin?text=Assalomu%20alaykum!%20Sayt%20orqali%20yozyapman%2C%20kurs%20haqida%20bilmoqchiman" target="_blank" rel="noopener">✉️ Kursga yozilish — @xmath_admin</a></div>
+<div class="mcta"><a class="btn btn-b" href="test/">🧪 Daraja testi</a><a class="btn btn-n" href="https://t.me/xmath_admin?text=Assalomu%20alaykum%21%20Sayt%20orqali%20yozyapman%2C%20XMath%20Online%20kursi%20haqida%20bilmoqchiman." target="_blank" rel="noopener">✉️ Yozilish</a></div>
 <script>
-{
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('section .wrap, .stats .wrap').forEach(el=>el.classList.add('rv'));
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const cu=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;cu.unobserve(el);const n=+el.dataset.n,suf=el.dataset.suf||'';if(el.dataset.plain){return}const t0=performance.now(),d=1400;const step=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.5});
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('[data-n]').forEach(el=>cu.observe(el));
-}
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('section .wrap, .stats .wrap').forEach(function(el){el.classList.add('rv')});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+var cu=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;cu.unobserve(el);if(el.dataset.plain)return;var n=+el.dataset.n,suf=el.dataset.suf||'',t0=performance.now(),d=1400;
+ (function step(t){var k=Math.min(1,(t-t0)/d);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(step)})(t0)})},{threshold:.5});
+if(!RM)document.querySelectorAll('[data-n]').forEach(function(el){cu.observe(el)});
+// spotlight
+var cards=[].slice.call(document.querySelectorAll('#stack .sc')),N=cards.length,i=0,timer=null,dots=document.getElementById('dots'),cnt=document.querySelector('.spot .cnt');
+for(var k=0;k<N;k++){dots.appendChild(document.createElement('i'))}
+var di=dots.children;
+function countUp(em){var raw=em.parentNode.parentNode.dataset.r,m=raw.match(/^(\d+)(?:,(\d))?(.*)$/);if(!m||RM){em.textContent=raw;return}
+ var target=parseFloat(m[1]+'.'+(m[2]||'0')),dec=m[2]?1:0,rest=m[3],t0=performance.now();
+ (function st(t){var q=Math.min(1,(t-t0)/900),v=target*(1-Math.pow(1-q,3));em.textContent=(dec?v.toFixed(1).replace('.',','):Math.round(v))+rest;if(q<1)requestAnimationFrame(st)})(t0)}
+function show(n,dir){var prev=i;i=(n+N)%N;
+ cards.forEach(function(c,idx){c.className='sc';var rel=(idx-i+N)%N;if(rel===0)c.classList.add('p0');else if(rel===1)c.classList.add('p1');else if(rel===2)c.classList.add('p2');});
+ if(dir!==0&&prev!==i)cards[prev].classList.add('out');
+ for(var k=0;k<N;k++)di[k].className=k===i?'on':'';
+ cnt.textContent=(i+1)+' / '+N;countUp(cards[i].querySelector('em'));}
+function play(){stop();if(!RM)timer=setInterval(function(){show(i+1,1)},3200)}
+function stop(){if(timer)clearInterval(timer);timer=null}
+var st=document.getElementById('stack');
+st.addEventListener('click',function(){show(i+1,1);play()});
+var x0=null;st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){show(i+(dx<0?1:-1),1);play()}x0=null});
+st.addEventListener('mouseenter',stop);st.addEventListener('mouseleave',play);
+document.addEventListener('visibilitychange',function(){document.hidden?stop():play()});
+show(0,0);play();
+})();
 </script>
 </body>
 </html>
