@@ -255,6 +255,22 @@ header nav a.on{color:#fff;font-weight:700}
 .cc .lvb{position:absolute;top:-16px;right:12px;background:linear-gradient(135deg,#3D5AA8,#0A2A5B);color:#fff;font-weight:800;font-size:13px;border-radius:10px;padding:5px 9px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
 .wall .bigs div{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)}
 .wall .bigs b{color:#fff}.wall .bigs span{color:#c9d5ef}
+
+.crew{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
+.mate{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 18px 40px rgba(10,42,91,.08);display:flex;flex-direction:column}
+.mate .ph{position:relative;height:340px;overflow:hidden;background:#dfe6f4}
+.mate .ph img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform .6s}
+.mate:hover .ph img{transform:scale(1.04)}
+.mate .ph:after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,rgba(10,42,91,.55))}
+.mate .since{position:absolute;left:16px;bottom:14px;z-index:1;background:#fff;color:var(--navy);font-weight:800;font-size:13px;border-radius:999px;padding:6px 12px}
+.mate .bd{padding:22px 24px 24px}
+.mate h3{margin:0;color:var(--navy);font-size:22px}
+.mate .role{color:var(--blue);font-weight:700;font-size:14.5px;margin:2px 0 12px}
+.mate ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.mate li{position:relative;padding-left:24px;color:#33405c;font-size:15px}
+.mate li:before{content:"✓";position:absolute;left:0;top:0;color:#16a05a;font-weight:800}
+.mate .tg{display:inline-block;margin-top:14px;color:var(--blue);font-weight:700;text-decoration:none}
+@media(max-width:820px){.crew{grid-template-columns:1fr}.mate .ph{height:300px}}
 /* test banner */
 .tb{padding:56px 0}
 .tbox{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:linear-gradient(135deg,#eef3ff,#dfe8ff);border:1px solid #cfdaf6;border-radius:26px;padding:34px 36px;position:relative;overflow:hidden}
@@ -447,13 +463,41 @@ header nav a.on{color:#fff;font-weight:700}
 
 
 
-<section id="ustozlar">
+<section id="ustozlar" class="alt">
   <div class="wrap">
-    <div class="eyebrow">Ustozlar</div>
-    <h2>Darslarni kim o'tadi</h2>
-    <div class="team">
-      <div class="person"><div class="av"><img src="dilhayot.jpg" alt="Dilhayot Xadjayev" loading="lazy"></div><div><h3>Dilhayot Xadjayev</h3><div class="role">Xadjayev Math asoschisi</div><p>2019-yilda markazni ochgan, Fundamental va Advanced darsliklari muallifi.</p></div></div>
-      <div class="person"><div class="av"><img src="bekzod.jpg" alt="Bekzod" loading="lazy"></div><div><h3>Bekzod</h3><div class="role">Ustozlar ustozi, XMath Online rahbari</div><p>Markazning eng tajribali ustozi: ustozlarni tayyorlaydi va onlayn kursni boshqaradi.</p></div></div>
+    <div class="eyebrow">Jamoa</div>
+    <h2>Sizni kim o'qitadi</h2>
+    <p class="lead">Darslarni markazni noldan qurgan va yuzlab o'quvchini sertifikatga olib chiqqan odamlar o'tadi.</p>
+    <div class="crew">
+      <article class="mate">
+        <div class="ph"><img src="dilhayot-ish.jpg" alt="Dilhayot Xadjayev" loading="lazy" width="960" height="1280" style="object-position:center 42%"><span class="since">2017-yildan ta'limda</span></div>
+        <div class="bd">
+          <h3>Dilhayot Xadjayev</h3>
+          <div class="role">Xadjayev Math va XMath Online asoschisi</div>
+          <ul>
+            <li>2017-yildan beri matematikadan dars beradi.</li>
+            <li>2020-yilda, karantin paytida, minglab o'quvchiga bepul onlayn darslar o'tdi — XMath'ning onlayn tajribasi shundan boshlangan.</li>
+            <li>Nurafshondagi Xadjayev Math markazini noldan qurdi: bugun 450+ o'quvchi, 69 ta Milliy sertifikat.</li>
+            <li>Fundamental va Advanced darsliklari muallifi.</li>
+            <li>Bir nechta ta'lim loyihalari asoschisi; o'quv markazlarni tizim bilan rivojlantiradi.</li>
+          </ul>
+          <a class="tg" href="https://t.me/XadjayevTizim" target="_blank" rel="noopener">Telegram: @XadjayevTizim →</a>
+        </div>
+      </article>
+      <article class="mate">
+        <div class="ph"><img src="bekzod.jpg" alt="Bekzod Abdurasulov" loading="lazy" width="560" height="560"><span class="since">Milliy sertifikat A+</span></div>
+        <div class="bd">
+          <h3>Bekzod Abdurasulov</h3>
+          <div class="role">Ustozlar ustozi · XMath Online rahbari</div>
+          <ul>
+            <li>Matematikadan Milliy sertifikat A+ sohibi.</li>
+            <li>Jamoaga asoschidan keyin birinchi bo'lib qo'shilgan — ko'p yillardan beri asoschining yelkadoshi.</li>
+            <li>Fundamental, Advanced darsliklari va ustozlar qo'llanmalarini tayyorlashda bevosita ishtirok etgan.</li>
+            <li>Markazning yangi ustozlarini tayyorlaydi va imtihondan o'tkazadi.</li>
+            <li>XMath Online darslarini va o'quvchilar natijasini boshqaradi.</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -485,7 +529,7 @@ header nav a.on{color:#fff;font-weight:700}
   <div class="wrap">
     <img src="logo-white.svg" width="105" height="36" alt="XMath Online">
     <div>Telegram kanal: <a href="https://t.me/Xmath_online" target="_blank" rel="noopener">@Xmath_online</a> · Kursga yozilish: <a href="https://t.me/xmath_admin" target="_blank" rel="noopener">@xmath_admin</a> · Instagram: <a href="https://www.instagram.com/xmath_uz/" target="_blank" rel="noopener">@xmath_uz</a></div>
-    <div>© 2026 Xadjayev Math</div>
+    <div>O'quvchilar uchun: <a href="platforma/">platformaga kirish videosi</a> · <a href="test/">daraja testi</a> · <a href="sinov/">sinov darsi</a></div><div>© 2026 Xadjayev Math</div>
   </div>
 </footer>
 
