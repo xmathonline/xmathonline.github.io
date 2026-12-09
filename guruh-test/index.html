@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guruhga kirish testi — XMath Online</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="XMath Online guruhga kirish testi: vaqt chegarali, natija adminga avtomatik boradi.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XMath Online">
+<meta property="og:title" content="Guruhga kirish testi — XMath Online">
+<meta property="og:description" content="Vaqt chegarali test: har savolga ~2 daqiqa. Vaqt tugashi bilan javoblar avtomatik yuboriladi.">
+<meta property="og:url" content="https://xmathonline.github.io/guruh-test/">
+<meta property="og:image" content="https://xmathonline.github.io/og-test.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A2A5B">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+:root{--navy:#0A2A5B;--navy2:#0f3672;--blue:#3D5AA8;--sky:#e9effb;--ink:#14213d;--mute:#5b6680;--line:#e2e8f3;--ok:#16a05a;--bad:#d64545;--amber:#d98b12}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f3f6fc;line-height:1.5;font-size:16px;overflow-x:clip}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:800px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(10,42,91,.97);backdrop-filter:blur(8px)}
+header .wrap{max-width:1080px;display:flex;align-items:center;justify-content:space-between;height:62px}
+header nav a{color:#dbe4f7;text-decoration:none;font-size:14px;margin-left:20px}
+header .hcta{background:#fff;color:var(--navy);padding:9px 14px;border-radius:10px;font-weight:700}
+@media(max-width:760px){header nav a:not(.hcta){display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,opacity .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-b{background:var(--blue);color:#fff;box-shadow:0 8px 22px rgba(61,90,168,.35)}
+.btn-n{background:var(--navy);color:#fff}
+.btn-g{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-r{background:#fff;color:var(--bad);border:1.5px solid #f1c4c4}
+.full{width:100%}
+.top{background:radial-gradient(900px 380px at 85% -20%,#2d4d9a 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:38px 0 90px;position:relative;overflow:hidden;isolation:isolate}
+.top .xm{position:absolute;right:-60px;top:-10px;width:420px;aspect-ratio:446/370;z-index:-1;-webkit-mask:url(../x-mark.svg) center/contain no-repeat;mask:url(../x-mark.svg) center/contain no-repeat;
+ background:linear-gradient(110deg,rgba(255,255,255,.05) 35%,rgba(170,195,255,.4) 48%,rgba(255,255,255,.05) 60%);background-size:260% 100%;animation:xshine 7s linear infinite}
+@keyframes xshine{from{background-position:130% 0}to{background-position:-30% 0}}
+.top h1{font-size:34px;line-height:1.12;margin:10px 0 10px;letter-spacing:-.02em}
+.top p{color:#d6e0f5;margin:0;max-width:580px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:13px}
+.box{background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(10,42,91,.14);margin-top:-62px;padding:28px;position:relative}
+@media(max-width:600px){.box{padding:22px 16px;border-radius:20px}.top h1{font-size:27px}}
+h2.h{margin:0 0 6px;color:var(--navy);font-size:24px;line-height:1.2}
+.sub{margin:0 0 18px;color:var(--mute)}
+/* pick */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{display:block;text-decoration:none;border:2px solid var(--line);border-radius:20px;padding:20px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.card:hover{border-color:#b9c8ee;transform:translateY(-2px);box-shadow:0 12px 26px rgba(10,42,91,.1)}
+.card b{display:block;font-size:22px;color:var(--navy)}
+.card span{display:block;color:var(--mute);font-size:14px;margin:2px 0 12px}
+.card i{font-style:normal;font-weight:700;color:var(--blue)}
+/* intro */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 20px}
+.facts div{background:var(--sky);border-radius:14px;padding:12px;text-align:center}
+.facts b{display:block;font-size:26px;color:var(--navy);line-height:1.2}.facts span{font-size:13px;color:var(--mute)}
+.how{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.how li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:15px}
+.how li em{font-style:normal;flex:0 0 26px;font-size:19px;line-height:1.3}
+.warn{font-size:14px;color:#7a5200;background:#fff8e6;border:1px solid #f3dc9c;border-radius:14px;padding:12px 14px;margin:0 0 6px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input{width:100%;font:inherit;font-size:17px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;outline:none;background:#fff}
+input:focus{border-color:var(--blue)}
+.ph{display:flex;align-items:stretch}
+.ph span{display:grid;place-items:center;padding:0 12px;border:2px solid var(--line);border-right:0;border-radius:14px 0 0 14px;background:var(--sky);font-weight:700;color:var(--navy)}
+.ph input{border-radius:0 14px 14px 0}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+/* quiz */
+.qbar{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);margin:-28px -28px 18px;padding:14px 28px 12px;border-radius:24px 24px 0 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.qbar{margin:-22px -16px 16px;padding:12px 16px 10px;border-radius:20px 20px 0 0}}
+.qbar .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qbar .tn{font-weight:800;color:var(--navy);font-size:15px}
+.qbar .tn small{display:block;font-weight:600;color:var(--mute);font-size:12.5px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;color:var(--navy);background:var(--sky);border-radius:12px;padding:6px 12px;display:flex;align-items:center;gap:6px;transition:background .3s,color .3s}
+.timer.mid{background:#fff1d6;color:#8a5a00}
+.timer.low{background:var(--bad);color:#fff;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.bar{height:6px;background:var(--sky);border-radius:9px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3D5AA8,#6f8ff0);border-radius:9px;transition:width .4s}
+.qn{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.05em;text-transform:uppercase}
+.qt{font-size:19px;line-height:1.65;margin:6px 0 18px;color:var(--ink);overflow-x:auto;overflow-y:hidden;-webkit-user-select:none;user-select:none;padding-bottom:2px}
+.qt .ls{display:block;margin:8px 0 0 6px}
+.qt .katex,.op .katex{font-size:1.06em}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:12px;-webkit-user-select:none;user-select:none}
+@media(max-width:560px){.ops{grid-template-columns:1fr}}
+.op{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:60px;padding:10px 14px;border:2px solid var(--line);border-radius:16px;background:#fff;font:inherit;font-size:18px;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s,transform .1s;overflow-x:auto}
+.op:hover{border-color:#b9c8ee}
+.op:active{transform:scale(.99)}
+.op .l{flex:0 0 34px;height:34px;border-radius:10px;background:var(--sky);color:var(--navy);font-weight:800;display:grid;place-items:center;font-size:15px}
+.op.sel{border-color:var(--blue);background:#eef3ff}
+.op.sel .l{background:var(--blue);color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
+.nav .btn{padding:13px 20px}
+.qmap{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+.qmap button{height:36px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer;padding:0}
+.qmap button.done{background:var(--blue);border-color:var(--blue);color:#fff}
+.qmap button.cur{outline:2.5px solid var(--navy);outline-offset:1px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:10px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px;border:1.5px solid var(--line)}
+.legend i.d{background:var(--blue);border-color:var(--blue)}
+.fin{margin-top:18px;display:flex;justify-content:center}
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(10,24,50,.55);display:grid;place-items:center;padding:18px;z-index:60}
+.modal .mb{background:#fff;border-radius:22px;max-width:420px;width:100%;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 8px;color:var(--navy);font-size:20px}
+.modal p{margin:0 0 18px;color:var(--mute)}
+.modal .mbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%) translateY(-120%);background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;font-weight:600;font-size:15px;z-index:70;box-shadow:0 14px 34px rgba(0,0,0,.25);transition:transform .35s;max-width:calc(100% - 28px);text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.toast.bad{background:var(--bad)}
+/* done */
+.done-ic{width:84px;height:84px;border-radius:50%;margin:4px auto 14px;display:grid;place-items:center;font-size:40px;background:#eafaf1;color:var(--ok);border:3px solid #b9e8cd}
+.done-ic.wait{background:var(--sky);color:var(--blue);border-color:#c7d4f3}
+.done-ic.bad{background:#fdecec;color:var(--bad);border-color:#f1c4c4}
+.center{text-align:center}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.sum div{background:var(--sky);border-radius:14px;padding:12px 14px}
+.sum span{display:block;font-size:12.5px;color:var(--mute)}.sum b{color:var(--navy);font-size:17px}
+.next{background:linear-gradient(135deg,#eef3ff,#e3ebff);border:1px solid #cfdaf6;border-radius:18px;padding:16px 18px;margin:0 0 16px}
+.next h3{margin:0 0 4px;color:var(--navy);font-size:17px}.next p{margin:0;font-size:15px}
+.acts{display:grid;gap:10px}
+.code{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+.foot{text-align:center;color:var(--mute);font-size:13px;padding:26px 0 40px}
+.foot a{color:var(--blue)}
+.hide{display:none!important}
+.fade{animation:fin .35s ease both}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body[data-v="s-quiz"] header{position:static}
+body[data-v="s-quiz"] .top{padding:10px 0 74px}
+body[data-v="s-quiz"] .top h1,body[data-v="s-quiz"] .top p,body[data-v="s-quiz"] .top .pill{display:none}
+body[data-v="s-quiz"] .foot{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.brand{position:relative;display:inline-block;line-height:0}
+.brand img{height:36px;width:auto;display:block}
+.brand .shine{position:absolute;inset:0;-webkit-mask:url(../logo-white.svg) center/contain no-repeat;mask:url(../logo-white.svg) center/contain no-repeat;
+ background:linear-gradient(105deg,transparent 35%,rgba(160,190,255,.95) 50%,transparent 65%);background-size:300% 100%;animation:lgshine 7s ease-in-out infinite}
+@keyframes lgshine{0%,55%{background-position:120% 0}85%,100%{background-position:-20% 0}}
+@media(prefers-reduced-motion:reduce){.brand .shine{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="XMath Online — bosh sahifa"><img src="../logo-white.svg" alt="XMath Online" width="105" height="36"><i class="shine" aria-hidden="true"></i></a>
+    <nav>
+      <a href="../#natijalar">Natijalar</a><a href="../sinov/">Sinov darsi</a><a href="../test/">Daraja testi</a><a href="../#savollar">Savollar</a>
+      <a class="hcta" href="https://t.me/xmath_admin?text=Assalomu%20alaykum%21%20Sayt%20orqali%20yozyapman%2C%20XMath%20Online%20kursi%20haqida%20bilmoqchiman." target="_blank" rel="noopener">Yozilish</a>
+    </nav>
+  </div>
+</header>
+
+<div class="top">
+  <i class="xm" aria-hidden="true"></i>
+  <div class="wrap">
+    <span class="pill">⏱ Vaqt chegarali test · natija adminga avtomatik boradi</span>
+    <h1 id="h1">Guruhga kirish testi</h1>
+    <p id="hp">Bilimingizga mos guruhni tanlashimiz uchun testni belgilangan vaqtda yeching.</p>
+  </div>
+</div>
+<main class="wrap">
+  <div class="box" id="app">
+    <section id="s-pick" class="hide">
+      <h2 class="h">Qaysi testni yechasiz?</h2>
+      <p class="sub">Qaysi testni yechish kerakligini XMath admini aytadi.</p>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section id="s-intro" class="hide">
+      <h2 class="h" id="it"></h2>
+      <p class="sub" id="ir"></p>
+      <div class="facts"><div><b id="fq">30</b><span>savol</span></div><div><b id="fm">60</b><span>daqiqa</span></div><div><b>1</b><span>urinish</span></div></div>
+      <ul class="how">
+        <li><em>⏱</em><div>Vaqt <b>«Testni boshlash»</b> tugmasini bosganingizdan keyin boshlanadi va <b>to‘xtamaydi</b> — sahifani yopsangiz ham.</div></li>
+        <li><em>✅</em><div>Javobni belgilang — u darhol saqlanadi. Istalgan savolga qaytib, javobni o‘zgartirishingiz mumkin.</div></li>
+        <li><em>📨</em><div>Vaqt tugashi bilan belgilangan javoblaringiz <b>avtomatik yuboriladi</b>. Ertaroq tugatsangiz — «Testni yakunlash»ni bosing.</div></li>
+        <li><em>🚫</em><div>Kalkulyator, telefon va boshqa manbalardan foydalanmang. Testdan boshqa oyna yoki ilovaga o‘tishlar qayd etiladi.</div></li>
+      </ul>
+      <p class="warn">💡 Har bir savolga o‘rtacha <b>2 daqiqa</b> to‘g‘ri keladi. Bilmagan savolda to‘xtab qolmang — keyin qaytasiz.</p>
+      <form id="lf" novalidate>
+        <label for="nm">Ism-familiya</label>
+        <input id="nm" autocomplete="name" placeholder="Masalan: Aziza Karimova" maxlength="60" required>
+        <label for="tel">Telefon raqam</label>
+        <div class="ph"><span>+998</span><input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" maxlength="12" required></div>
+        <div class="err" id="err"></div>
+        <button class="btn btn-b full" id="go" type="submit">Testni boshlash →</button>
+        <p class="note">Raqamingiz faqat XMath admini siz bilan bog‘lanishi uchun kerak. Hech kimga berilmaydi.</p>
+      </form>
+    </section>
+
+    <section id="s-quiz" class="hide">
+      <div class="qbar">
+        <div class="row">
+          <div class="tn" id="qtn"></div>
+          <div class="timer" id="timer" role="timer" aria-live="off">⏱ <span id="tm">60:00</span></div>
+        </div>
+        <div class="bar"><i id="prog"></i></div>
+      </div>
+      <div id="qbox"></div>
+      <div class="nav">
+        <button class="btn btn-g" id="back">← Oldingi</button>
+        <button class="btn btn-b" id="next">Keyingi →</button>
+      </div>
+      <div class="qmap" id="qmap" aria-label="Savollar xaritasi"></div>
+      <div class="legend"><span><i class="d"></i>javob berilgan</span><span><i></i>javobsiz</span></div>
+      <div class="fin"><button class="btn btn-r" id="finish">Testni yakunlash</button></div>
+    </section>
+
+    <section id="s-done" class="hide"></section>
+  </div>
+  <div class="foot"><a href="../">xmathonline.github.io</a> · <a href="https://t.me/Xmath_online" target="_blank" rel="noopener">@Xmath_online</a></div>
+</main>
+<div class="modal hide" id="modal" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="mb"><h3 id="mh">Testni yakunlaysizmi?</h3><p id="mp"></p><div class="mbtn"><button class="btn btn-g" id="mno">Davom etish</button><button class="btn btn-b" id="myes">Yakunlash</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var TESTS={"T10": {"t": "Test 10", "r": "1–49-mavzular", "n": 30, "d": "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"}, "T17": {"t": "Test 17", "r": "1–86-mavzular", "n": 30, "d": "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"}};
+var FORM="https://docs.google.com/forms/d/e/1FAIpQLSf3jChg6SHYRk4VLzaySrGubkl3rlJx7HVvjXdyUdWLhHmIoA/formResponse",E_NM="entry.1658718368",E_TEL="entry.2082118100",E_RES="entry.847020347";
+var ADMIN="https://t.me/xmath_admin",PER_Q=120000,OK="xmath-guruh-test",CDN=["https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/", "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/"];
+var $=function(id){return document.getElementById(id)};
+var qs=new URLSearchParams(location.search);
+var tid=(qs.get("t")||"").replace(/\D/g,"");tid=tid&&TESTS["T"+tid]?"T"+tid:"";
+var src=(qs.get("src")||"").replace(/[^\w\-]/g,"").slice(0,30)||"havola";
+var T=tid?TESTS[tid]:null,Q=null,LIMIT=T?T.n*PER_Q:0,KEY="xm_gt_v1_"+tid,st=null,tick=null,away=false,LT="ABCDE";
+
+/* ---- KaTeX ---- */
+var kReady=false,onK=null;
+(function load(k){if(k>=CDN.length)return;var b=CDN[k],l=document.createElement("link");l.rel="stylesheet";l.href=b+"katex.min.css";document.head.appendChild(l);
+ var s=document.createElement("script");s.src=b+"katex.min.js";s.onload=function(){kReady=true;if(onK)onK()};s.onerror=function(){l.remove();load(k+1)};document.head.appendChild(s)})(0);
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function tex(s){var p=s.split("$"),h="";for(var i=0;i<p.length;i++){if(i%2){h+=kReady?katex.renderToString(p[i],{throwOnError:false}):'<code>'+esc(p[i])+'</code>'}else h+=p[i]}return h}
+
+/* ---- holat ---- */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v===1&&s.a&&s.a.length===T.n)return s}catch(e){}return null}
+function decode(){var b=atob(T.d),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^OK.charCodeAt(i%OK.length);return JSON.parse(new TextDecoder().decode(u))}
+function left(){return Math.max(0,LIMIT-(Date.now()-st.t0))}
+function mmss(ms){var s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function used(){return Math.max(0,Math.min(st.tEnd||Date.now(),st.t0+LIMIT)-st.t0)}
+function usedTxt(){var s=Math.round(used()/1000);return Math.floor(s/60)+" daq "+(s%60)+" s"}
+function nAns(){return st.a.filter(function(x){return x}).length}
+function view(id){document.body.dataset.v=id;["s-pick","s-intro","s-quiz","s-done"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});$(id).classList.remove("fade");void $(id).offsetWidth;$(id).classList.add("fade");window.scrollTo(0,0)}
+var tt=null;function toast(m,bad){var t=$("toast");t.textContent=m;t.classList.toggle("bad",!!bad);t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},3800)}
+function shuffle(n){var a=[];for(var i=0;i<n;i++)a.push(i);for(var j=n-1;j>0;j--){var k=Math.floor(Math.random()*(j+1)),x=a[j];a[j]=a[k];a[k]=x}return a}
+function rid(){var c="abcdefghjkmnpqrstuvwxyz",d="23456789",s=c[Math.floor(Math.random()*c.length)];for(var i=0;i<5;i++){var p=i%2?d:c;s+=p[Math.floor(Math.random()*p.length)]}return s}
+
+/* ---- yuborish ---- */
+function post(res){var p=new URLSearchParams();p.append(E_NM,st.lead.nm);p.append(E_TEL,st.lead.tel);p.append(E_RES,res);
+ return fetch(FORM,{method:"POST",mode:"no-cors",body:p})}
+function ansStr(){return st.a.map(function(x){return x||"-"}).join("")}
+function resStr(){return["GT",tid,ansStr(),usedTxt(),st.end==="vaqt"?"vaqt tugadi":"o‘zi yakunladi",st.hidN+" marta, "+Math.round(st.hidMs/1000)+" s",src,st.aid].join("|")}
+function sendStart(){if(st.sentS)return;post(["GS",tid,st.aid,src].join("|")).then(function(){st.sentS=true;save()}).catch(function(){})}
+var sending=false;
+function sendFinal(){if(st.sentF||sending)return;sending=true;renderDone();
+ if(!st.sentS)sendStart();
+ post(resStr()).then(function(){st.sentF=true;save();sending=false;renderDone()}).catch(function(){sending=false;renderDone()})}
+window.addEventListener("online",function(){if(st&&st.done&&!st.sentF)sendFinal()});
+setInterval(function(){if(st&&st.done&&!st.sentF&&navigator.onLine!==false)sendFinal()},20000);
+
+/* ---- chiqib ketishni qayd etish ---- */
+function active(){return st&&st.t0&&!st.done}
+function goAway(){if(!active()||away)return;away=true;st.hidAt=Date.now();save()}
+function closeAway(){if(!away)return 0;away=false;var d=st.hidAt?Date.now()-st.hidAt:0;st.hidAt=null;if(d>=2000){st.hidN++;st.hidMs+=d}save();return d}
+function comeBack(){var d=closeAway();if(!active())return;if(left()<=0){finish("vaqt");return}
+ if(d>=2000)toast("Siz testdan chiqdingiz ("+st.hidN+"-marta) — bu qayd etildi.",true)}
+document.addEventListener("visibilitychange",function(){document.hidden?goAway():comeBack()});
+window.addEventListener("blur",goAway);window.addEventListener("focus",comeBack);
+window.addEventListener("beforeunload",function(e){if(active()){e.preventDefault();e.returnValue=""}});
+
+/* ---- test ---- */
+var warned10=false,warned2=false;
+function startTimer(){clearInterval(tick);var f=function(){var l=left();$("tm").textContent=mmss(l);var t=$("timer");t.classList.toggle("mid",l<=10*60000&&l>2*60000);t.classList.toggle("low",l<=2*60000);
+ if(l<=10*60000&&!warned10&&LIMIT>10*60000){warned10=true;toast("⏰ 10 daqiqa qoldi")}if(l<=2*60000&&!warned2){warned2=true;toast("⏰ 2 daqiqa qoldi — javoblarni tekshiring",true)}
+ if(l<=0){clearInterval(tick);finish("vaqt")}};f();tick=setInterval(f,250)}
+function renderQ(){
+ var k=st.i,q=Q[k],o=st.ord[k];
+ $("qtn").innerHTML=T.t+' · '+T.r+'<small>Javob berildi: '+nAns()+' / '+T.n+'</small>';
+ $("prog").style.width=(nAns()/T.n*100)+"%";
+ var h='<div class="qn">'+(k+1)+'-savol</div><div class="qt">'+tex(q.q)+'</div><div class="ops">';
+ o.forEach(function(oi,d){var L=LT[oi];h+='<button class="op'+(st.a[k]===L?' sel':'')+'" data-v="'+L+'" aria-pressed="'+(st.a[k]===L)+'"><span class="l">'+LT[d]+'</span><span>'+tex(q.o[oi])+'</span></button>'});
+ $("qbox").innerHTML=h+'</div>';
+ $("back").style.visibility=k?"visible":"hidden";
+ $("next").textContent=k===T.n-1?"Yakunlash ✓":"Keyingi →";
+ var m="";st.a.forEach(function(v,j){m+='<button data-j="'+j+'" class="'+(v?"done ":"")+(j===k?"cur":"")+'" aria-label="'+(j+1)+'-savol'+(v?", javob berilgan":"")+'">'+(j+1)+'</button>'});
+ $("qmap").innerHTML=m;
+}
+onK=function(){if(document.body.dataset.v==="s-quiz")renderQ()};
+function go(j){st.i=Math.max(0,Math.min(T.n-1,j));save();renderQ();var b=$("qbox");b.classList.remove("fade");void b.offsetWidth;b.classList.add("fade");
+ var qb=document.querySelector(".qbar");if(qb&&qb.getBoundingClientRect().top<0)window.scrollTo(0,$("app").offsetTop)}
+$("qbox").addEventListener("click",function(e){var b=e.target.closest(".op");if(!b||!active())return;if(left()<=0){finish("vaqt");return}
+ var was=st.a[st.i];st.a[st.i]=b.dataset.v;save();renderQ();if(!was&&st.i<T.n-1){var me=st.i;setTimeout(function(){if(st.i===me&&active())go(st.i+1)},350)}});
+$("qmap").addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(+b.dataset.j)});
+$("back").onclick=function(){go(st.i-1)};
+$("next").onclick=function(){if(st.i<T.n-1)go(st.i+1);else ask()};
+$("finish").onclick=ask;
+document.addEventListener("keydown",function(e){if(document.body.dataset.v!=="s-quiz"||!$("modal").classList.contains("hide")||e.target.tagName==="INPUT")return;
+ var n="12345".indexOf(e.key);if(n<0)n="abcde".indexOf(e.key.toLowerCase());
+ if(n>=0&&n<st.ord[st.i].length){var bs=document.querySelectorAll(".op");if(bs[n])bs[n].click()}
+ else if(e.key==="ArrowRight")go(st.i+1);else if(e.key==="ArrowLeft")go(st.i-1)});
+function ask(){var e=[];st.a.forEach(function(v,j){if(!v)e.push(j+1)});
+ $("mp").innerHTML=e.length?'<b>'+e.length+' ta savol javobsiz:</b> '+e.join(", ")+'.<br>Vaqtingiz hali bor — '+mmss(left())+'.':'Hamma savolga javob berdingiz. Javoblarni yuboramizmi?';
+ $("modal").classList.remove("hide");$("myes").focus()}
+$("mno").onclick=function(){$("modal").classList.add("hide")};
+$("myes").onclick=function(){$("modal").classList.add("hide");finish("o‘zi")};
+function finish(how){if(!active())return;clearInterval(tick);closeAway();st.done=true;st.end=how;st.tEnd=Math.min(Date.now(),st.t0+LIMIT);save();
+ $("modal").classList.add("hide");view("s-done");sendFinal()}
+
+/* ---- yakun ---- */
+function renderDone(){
+ var ok=st.sentF,ic=ok?'<div class="done-ic">✓</div>':sending?'<div class="done-ic wait">⏳</div>':'<div class="done-ic bad">!</div>';
+ var tl=ok?"Javoblaringiz qabul qilindi":sending?"Javoblaringiz yuborilmoqda…":"Javoblar hali yuborilmadi";
+ var tx=ok?"Rahmat, "+esc(st.lead.nm.split(" ")[0])+"! Natijangizni tekshirib, sizga mos guruhni XMath admini aytadi.":sending?"Bir necha soniya kuting.":"Internet aloqasini tekshiring — aloqa tiklanishi bilan javoblar o‘zi yuboriladi. Yoki pastdagi tugmani bosing.";
+ var msg="Assalomu alaykum! Guruhga kirish testini topshirdim ✅\nIsm: "+st.lead.nm+"\nTest: "+T.t+" ("+T.r+")\nKod: "+st.aid+(ok?"":"\nJavoblarim: "+ansStr());
+ $("s-done").innerHTML='<div class="center">'+ic+'<h2 class="h">'+tl+'</h2><p class="sub" style="margin:0">'+tx+'</p></div>'+
+ '<div class="sum"><div><span>Test</span><b>'+T.t+'</b></div><div><span>Javob berilgan</span><b>'+nAns()+' / '+T.n+'</b></div><div><span>Sarflangan vaqt</span><b>'+mmss(used())+'</b></div><div><span>Yakunlandi</span><b>'+(st.end==="vaqt"?"vaqt tugadi":"o‘zingiz")+'</b></div></div>'+
+ (ok?'<div class="next"><h3>Keyingi qadam</h3><p>Adminga yozib qo‘ying — natijangiz va sizga mos guruh haqida tezroq javob olasiz.</p></div>':'')+
+ '<div class="acts">'+(!ok&&!sending?'<button class="btn btn-n" id="retry">↻ Qayta yuborish</button>':'')+'<a class="btn btn-b" href="'+ADMIN+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">✉️ Adminga xabar berish</a></div>'+
+ '<p class="code">Urinish kodi: <b>'+st.aid+'</b> · testni qayta yechib bo‘lmaydi</p>';
+ var r=$("retry");if(r)r.onclick=sendFinal;
+}
+
+/* ---- kirish ---- */
+$("tel").addEventListener("input",function(){var d=this.value.replace(/\D/g,"").slice(0,9);this.value=d.replace(/^(\d{0,2})(\d{0,3})(\d{0,2})(\d{0,2}).*/,function(_,a,b,c,e){return[a,b,c,e].filter(Boolean).join(" ")})});
+$("lf").addEventListener("submit",function(e){e.preventDefault();
+ var nm=$("nm").value.trim().replace(/\s+/g," ").replace(/\|/g,"/"),d=$("tel").value.replace(/\D/g,"");
+ if(nm.length<3||nm.indexOf(" ")<0){$("err").textContent="Ism va familiyangizni to‘liq yozing.";return}
+ if(d.length!==9){$("err").textContent="Telefon raqamni to‘liq yozing: 9 ta raqam (masalan 90 123 45 67).";return}
+ $("err").textContent="";
+ st={v:1,lead:{nm:nm,tel:"+998 "+d.replace(/^(\d\d)(\d{3})(\d\d)(\d\d)$/,"$1 $2 $3 $4")},aid:rid(),t0:Date.now(),a:Array(T.n).fill(null),i:0,
+  ord:Q.map(function(q){return shuffle(q.o.length)}),hidN:0,hidMs:0,hidAt:null,done:false,end:null,tEnd:null,sentS:false,sentF:false};
+ save();sendStart();view("s-quiz");renderQ();startTimer()});
+
+function showPick(){var h="";Object.keys(TESTS).forEach(function(k){var t=TESTS[k];h+='<a class="card" href="?t='+k.slice(1)+(src!=="havola"?"&src="+src:"")+'"><b>'+t.t+'</b><span>'+t.r+' · '+t.n+' savol · '+(t.n*2)+' daqiqa</span><i>Tanlash →</i></a>'});$("cards").innerHTML=h;view("s-pick")}
+
+if(!T){showPick();return}
+document.title=T.t+" — Guruhga kirish testi · XMath Online";
+$("h1").textContent="Guruhga kirish testi · "+T.t;
+if(qs.get("yangi")==="1"){try{localStorage.removeItem(KEY)}catch(e){}qs.delete("yangi");history.replaceState(null,"","?"+qs.toString())}
+Q=decode();st=load();
+if(st&&!st.done&&st.hidAt){var dd=Date.now()-st.hidAt;if(dd>=2000){st.hidN++;st.hidMs+=Math.min(dd,LIMIT)}st.hidAt=null;save()}
+$("it").textContent=T.t+" — "+T.r;$("ir").textContent="Bu test sizni bilimingizga mos guruhga joylashtirish uchun. Shoshilmang, lekin vaqtni kuzating.";
+$("fq").textContent=T.n;$("fm").textContent=T.n*2;$("go").textContent="Testni boshlash — "+(T.n*2)+" daqiqa →";
+if(!st){view("s-intro")}
+else if(st.done){view("s-done");if(!st.sentF)sendFinal();else renderDone()}
+else if(left()<=0){finish("vaqt")}
+else{view("s-quiz");renderQ();startTimer();toast("Test davom etmoqda — vaqt to‘xtamagan")}
+})();
+</script>
+</body>
+</html>
