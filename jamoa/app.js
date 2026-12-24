@@ -8,7 +8,7 @@ const buzz = k => { try { k === 'tap' ? TG.HapticFeedback.impactOccurred('light'
 const dmy = s => String(s || '').slice(0, 10).split('-').reverse().join('.');
 const WD = ['yak', 'dush', 'sesh', 'chor', 'pay', 'jum', 'shan'], wd = s => WD[new Date(s + 'T12:00:00Z').getUTCDay()];
 const ST = { suhbat: 'HR suhbati', zaxira: 'Zaxira', menejer: 'Menejer suhbati', asoschi: 'Asoschi tasdig‘i', qabul: 'Qabul qilindi', rad: 'Rad etildi' };
-const S = { me: null, tab: 'men', form: {}, qs: [], ans: {}, i: 0, panel: null, f: '', exam: null, day: 0, les: null, toc: null, book: '', vid: null, vg: '', sec: 'umumiy', who: null, pf: '' };
+const S = { me: null, tab: 'men', form: {}, qs: [], ans: {}, i: 0, panel: null, f: '', exam: null, day: 0, les: null, toc: null, book: '', vid: null, vg: '', sec: 'jamoa', who: null, pf: '', br: '', ps: 'pasport', team: null, tm: null, tb: '', ts: 'jamoa', ph: {}, rate: null, vt: '' };
 let timer = 0, tt = 0;
 
 const api = async (a, p) => {
@@ -21,21 +21,46 @@ const api = async (a, p) => {
 };
 const toast = t => { const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => e.hidden = true, 4000); };
 const run = async (b, f) => { if (b && b.disabled) return; if (b) b.disabled = true; try { await f(); } catch (e) { buzz('error'); toast(e.message); } finally { if (b) b.disabled = false; } };
-const show = html => { clearInterval(timer); app.innerHTML = '<div class="fade">' + html + '</div>'; scrollTo(0, 0); };
+const show = html => { clearInterval(timer); app.innerHTML = '<div class="fade">' + html + '</div>'; scrollTo(0, 0); faces(); };
+/* Rasmlar: avval ism harflari chiqadi, rasm keyin yuklanadi. Rasm faqat jamoa a’zosiga beriladi, saytda turmaydi. */
+const ini = n => String(n).split(' ').slice(0, 2).map(x => x[0] || '').join('').toUpperCase();
+const ava = (id, n, c) => `<span class="ava c${id % 6} ${c || ''}" data-p="${id}" aria-hidden="true">${S.ph[id] ? `<img alt="" src="data:image/jpeg;base64,${S.ph[id]}">` : h(ini(n))}</span>`;
+const paint = () => document.querySelectorAll('[data-p]').forEach(e => { const x = S.ph[e.dataset.p]; if (x && !e.firstElementChild) e.innerHTML = `<img alt="" src="data:image/jpeg;base64,${x}">`; });
+const faces = async () => {
+  const ids = [...new Set([...document.querySelectorAll('[data-p]')].map(e => e.dataset.p))].filter(k => S.ph[k] === undefined);
+  const ask = () => { const e = $('askpic'); if (e) e.hidden = !!S.ph[S.me.staff.id]; };
+  if (!ids.length) return ask();
+  ids.forEach(k => { S.ph[k] = ''; });
+  for (let i = 0; i < ids.length; i += 20) { const part = ids.slice(i, i + 20); try { Object.assign(S.ph, (await api('photos', { ids: part.map(Number) })).ph); } catch (e) { part.forEach(k => { delete S.ph[k]; }); return; } paint(); }
+  ask();
+};
+/* Staj: «1 yil 4 oy» */
+const now = () => new Date(Date.now() + 18e6).toISOString().slice(0, 10);
+const months = d => { const t = now(); return (+t.slice(0, 4) - +d.slice(0, 4)) * 12 + +t.slice(5, 7) - +d.slice(5, 7) - (t.slice(8) < d.slice(8) ? 1 : 0); };
+const since = d => { if (!d) return '—'; if (d > now()) return dmy(d).slice(0, 5) + ' dan'; const m = months(d); return m < 1 ? Math.max(1, Math.round((Date.parse(now()) - Date.parse(d)) / 864e5) + 1) + ' kun' : (m >= 12 ? Math.floor(m / 12) + ' yil' : '') + (m % 12 ? (m >= 12 ? ' ' : '') + m % 12 + ' oy' : ''); };
+const MN = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+const my = d => d ? MN[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4) : '';
+/** Yaqin 30 kundagi tug‘ilgan kun va ish yilligi */
+const soon = a => {
+  const t = now(), nx = md => { const y = +t.slice(0, 4), d = y + '-' + md; return d >= t ? d : y + 1 + '-' + md; }, out = [];
+  a.forEach(x => { if (x.bd && x.bd.length === 5) out.push([nx(x.bd), x, 'tug‘ilgan kuni']); if (x.start && x.start < t) { const d = nx(x.start.slice(5)), n = +d.slice(0, 4) - +x.start.slice(0, 4); if (n > 0) out.push([d, x, 'jamoada ' + n + ' yil']); } });
+  return out.filter(x => (Date.parse(x[0]) - Date.parse(t)) / 864e5 <= 30).sort((p, q) => p[0] < q[0] ? -1 : 1);
+};
+const dates = a => { const l = soon(a); return l.length ? `<h2>Yaqin kunlarda</h2><div class="scroll wide">${l.map(([d, x, t]) => `<div class="ev">${ava(x.id, x.name)}<b>${+d.slice(8)}-${MN[+d.slice(5, 7) - 1]}</b><small>${h(x.name.split(' ')[0])}<br>${t}</small></div>`).join('')}</div>` : ''; };
 const brand = '<div class="brand"><img src="mark.png" alt=""><span>XMath jamoasi</span></div>';
 const opts = (a, v) => '<option value="">Tanlang</option>' + a.map(x => `<option${x === v ? ' selected' : ''}>${h(x)}</option>`).join('');
-const I = { video: 'M3 6h12v12H3zM15 10l6-3v10l-6-3', men: 'M4 11l8-7 8 7v9H4z', kitob: 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14', reyting: 'M5 20v-7h4v7M10 20V5h4v15M15 20v-10h4v10', imtihon: 'M6 3h12v18H6zM9 9l2 2 4-4M9 16h6', panel: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-5 3-7 7-7s7 2 7 7M17 4a4 4 0 010 7M19 14c2 1 3 3 3 6' };
+const I = { video: 'M3 6h12v12H3zM15 10l6-3v10l-6-3', men: 'M4 11l8-7 8 7v9H4z', kitob: 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14', reyting: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-5 3-7 7-7s7 2 7 7M17 4a4 4 0 010 7M19 14c2 1 3 3 3 6', imtihon: 'M6 3h12v18H6zM9 9l2 2 4-4M9 16h6', panel: 'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z' };
 
 const tabs = () => {
   const m = S.me, n = $('tabs'), s = m && m.staff;
   if (!s) { n.hidden = true; return; }
-  const boss = s.right !== 'xodim', list = [['men', 'Men'], ['kitob', 'Darslar'], ['video', 'Videolar'], ['imtihon', 'Imtihon']].concat(boss ? [['panel', 'Boshqaruv']] : [['reyting', 'Reyting']]);
+  const boss = s.right !== 'xodim', list = [['men', 'Men'], ['kitob', 'Darslar'], ['video', 'Videolar'], ['imtihon', 'Imtihon']].concat(boss ? [['panel', 'Boshqaruv']] : [['reyting', 'Jamoa']]);
   n.hidden = !!S.exam;
-  n.innerHTML = '<div>' + list.map(([k, t]) => `<button data-a="tab" data-k="${k}"${S.tab === k ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>${t}</button>`).join('') + '</div>';
+  n.innerHTML = '<div>' + list.map(([k, t]) => `<button data-a="tab" data-k="${k}"${S.tab === k ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg><span>${t}</span></button>`).join('') + '</div>';
 };
 const draw = () => {
   const m = S.me; tabs();
-  if (m.mode === 'staff') return ({ men: home, kitob: books, video: videos, reyting: top, imtihon: exam, panel: panel }[S.tab] || home)();
+  if (m.mode === 'staff') return ({ men: home, kitob: books, video: videos, reyting: team, imtihon: exam, panel: panel }[S.tab] || home)();
   if (m.mode === 'candidate') return cand();
   if (m.mode === 'waiting') return show(`<div class="hero">${brand}<h1>So‘rovingiz yuborildi</h1><p class="mut">${h(m.name)}, tasdiqlangach bot Sizga yozadi.</p></div>`);
   if (m.mode === 'closed') return show(`<div class="hero">${brand}<h1>Kirish yopilgan</h1><p class="mut">Savol bo‘lsa, HR bilan bog‘laning.</p></div>`);
@@ -65,7 +90,7 @@ const cand = () => {
 <div class="wrap">${c.slots.map(s => `<h2>${wd(s.d)}, ${dmy(s.d).slice(0, 5)}</h2>${s.h.length ? `<div class="scroll">${s.h.map(x => `<button class="ghost" data-a="slot" data-k="${s.d} ${h(x)}">${h(x)}</button>`).join('')}</div>` : '<p class="mut">Bo‘sh vaqt qolmadi</p>'}`).join('')}
 <h2>Yo‘lingiz</h2><ol class="steps">${steps.map((t, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}"><i>${i < at ? '✓' : i + 1}</i><span>${t}</span></li>`).join('')}</ol></div>`);
 };
-const join = () => { const o = S.me.opt; show(`<div class="hero">${brand}<h1>Jamoa a’zosi</h1><p class="mut">Bir marta to‘ldirasiz. Tasdiqlangach hammasi ochiladi.</p></div><div class="wrap">${person()}<label>Bo‘lim<select id="f-dept">${opts(o.depts, S.form.dept)}</select></label><label>Lavozim<select id="f-role">${opts(o.roles, S.form.role)}</select></label><label>Ishga kirgan sana<input id="f-start" type="date" value="${val('start')}"></label><p></p><button class="hot" data-a="join">Yuborish</button><p></p><button class="ghost" data-a="tab" data-k="men">Orqaga</button></div>`); };
+const join = () => { const o = S.me.opt; show(`<div class="hero">${brand}<h1>Jamoa a’zosi</h1><p class="mut">Bir marta to‘ldirasiz. Tasdiqlangach hammasi ochiladi.</p></div><div class="wrap">${person()}<label>Bo‘lim<select id="f-dept">${opts(o.depts, S.form.dept)}</select></label><label>Lavozim<select id="f-role">${opts(o.roles, S.form.role)}</select></label><label>Ishga kirgan sana<input id="f-start" type="date" value="${val('start')}"></label><h2>Qaysi ishdan boshlagansiz?</h2><p class="mut">Hozirgi ishingiz bilan bir xil bo‘lsa, bo‘sh qoldiring.</p><label>Birinchi bo‘lim<select id="f-dept0">${opts(o.depts, S.form.dept0)}</select></label><label>Birinchi lavozim<select id="f-role0">${opts(o.roles, S.form.role0)}</select></label><label class="chk"><input type="checkbox" id="f-pic"${S.form.pic ? ' checked' : ''}><span>Telegram’dagi rasmim jamoadagi profilimga qo‘yilsin.</span></label><p></p><button class="hot" data-a="join">Yuborish</button><p></p><button class="ghost" data-a="tab" data-k="men">Orqaga</button></div>`); };
 
 /* Xodim: daraja — parabola bo‘ylab ko‘tarilish */
 const curve = s => {
@@ -75,19 +100,63 @@ const curve = s => {
   return `<svg class="curve" viewBox="0 0 320 150" role="img" aria-label="${l.n}-daraja, ${h(l.name)}"><path d="${path(4)}" fill="none" stroke="#ffffff4d" stroke-width="5" stroke-linecap="round"/>${p > 0 ? `<path d="${path(p)}" fill="none" stroke="#ff5a36" stroke-width="5" stroke-linecap="round"/>` : ''}
 ${nm.map((n, i) => `<circle cx="${X(i)}" cy="${Y(i)}" r="6" fill="${i <= p ? '#fff' : '#5476ac'}"/>`).join('')}<circle cx="${X(p)}" cy="${Y(p)}" r="11" fill="#ff5a36" stroke="#fff" stroke-width="3"/><text x="${X(p) + (p > 2.5 ? -20 : 0)}" y="${Y(p) - 20}" text-anchor="${p > 2.5 ? 'end' : p < .6 ? 'start' : 'middle'}">${h(l.name)}</text>${l.n < 5 ? `<text x="306" y="6" text-anchor="end" style="fill:#b9cdef">Usta</text>` : ''}</svg>`;
 };
+const picbtn = '<div class="row"><button data-a="pictg">Telegram’dan olish</button><button class="ghost" data-a="picfile">Telefondan</button></div>';
 const home = () => {
   const s = S.me.staff, l = s.level, o = s.onb, d = o ? (S.day || Math.max(1, o.day)) : 0, day = o && o.days.find(x => x.d === d), ex = s.exam, mv = { pre: 'Ish boshlashdan oldin', re: 'Yangi ish joyingiz', off: 'Ish topshirish' }[s.stage];
-  show(`<div class="hero"><div class="brand"><img src="mark.png" alt=""><span>${h(s.name.split(' ')[0])}</span></div><div class="row" style="align-items:end"><div><div class="big">${s.pts}</div><span class="mut">ball</span></div>${s.place ? `<div style="text-align:end"><div class="big">${s.place}</div><span class="mut">o‘rin, ${s.total} kishidan</span></div>` : ''}</div>${curve(s)}<small class="mut">${l.next ? `Keyingi darajagacha ${l.next - s.pts} ball` : 'Eng yuqori daraja'}</small></div>
-<div class="wrap">${s.stage === 'pre' ? `<h2>Xush kelibsiz!</h2><p>Birinchi ish kuningiz: <b>${dmy(s.start)}</b>, ${h(s.branch)}.</p>` : ''}${mv && s.steps.length ? `<h2>${mv}</h2>${s.steps.map(x => tick('step', x)).join('')}` : ''}${s.buddy ? `<div class="li"><div><small class="mut">Hamrohingiz, savol bo‘lsa birinchi unga yozing</small><h3>${h(s.buddy)}</h3></div></div>` : ''}
+  show(`<div class="hero"><button class="meb" data-a="mine">${ava(s.id, s.name)}<span><b>${h(s.name)}</b><small>${h(s.role)}${s.start ? ' · ' + since(s.start) : ''}</small></span><i aria-hidden="true">›</i></button><div class="row" style="align-items:end"><div><div class="big">${s.pts}</div><span class="mut">ball</span></div>${s.place ? `<div style="text-align:end"><div class="big">${s.place}</div><span class="mut">o‘rin, ${s.total} kishidan</span></div>` : ''}</div>${curve(s)}<small class="mut">${l.next ? `Keyingi darajagacha ${l.next - s.pts} ball` : 'Eng yuqori daraja'}</small></div>
+<div class="wrap">${S.ph[s.id] || s.right === 'asoschi' ? '' : `<div class="card peach" id="askpic"${S.ph[s.id] === undefined ? ' hidden' : ''}><h3>Jamoa Sizni tanisin</h3><p>Profilingizga rasm qo‘ying. Uni faqat jamoadoshlar ko‘radi.</p>${picbtn}</div>`}${s.thanks.n ? `<div class="card mint"><h3>${s.thanks.n} marta rahmat</h3><p>${s.thanks.by.map(x => h(x[0]) + (x[1] > 1 ? ' × ' + x[1] : '')).join(', ')}</p></div>` : ''}${s.stage === 'pre' ? `<h2>Xush kelibsiz!</h2><p>Birinchi ish kuningiz: <b>${dmy(s.start)}</b>, ${h(s.branch)}.</p>` : ''}${mv && s.steps.length ? `<h2>${mv}</h2>${s.steps.map(x => tick('step', x)).join('')}` : ''}${s.buddy ? `<div class="li"><div><small class="mut">Hamrohingiz, savol bo‘lsa birinchi unga yozing</small><h3>${h(s.buddy)}</h3></div></div>` : ''}
 ${o && s.stage !== 'off' ? `<h2>Birinchi 10 kun</h2><div class="scroll">${o.days.map(x => { const all = x.x.every((_, i) => o.done[x.d + '-' + i]); return `<button class="${x.d === d ? '' : 'ghost'}" data-a="day" data-k="${x.d}"${x.d > o.day ? ' disabled' : ''}>${all ? '✓ ' : ''}${x.d}-kun</button>`; }).join('')}</div><h3 style="margin:12px 0 4px">${h(day.t)}</h3>${o.day < 1 ? `<p class="mut">${dmy(o.start)} kuni boshlanadi.</p>` : day.x.map((t, i) => `<button class="tick" data-a="task" data-k="${d}-${i}" aria-pressed="${!!o.done[d + '-' + i]}"><i>${o.done[d + '-' + i] ? '✓' : ''}</i><span>${h(t)}</span></button>`).join('')}` : ''}
 ${ex ? `<h2>Navbatdagi imtihon</h2><div class="li"><div><h3>${dmy(ex.date) || 'Sana belgilanmagan'}</h3><span class="mut">${ex.days < 0 ? 'Muddati o‘tgan' : ex.days === 0 ? 'Bugun' : ex.days + ' kun qoldi'}</span></div><button class="fix ghost" style="width:auto" data-a="tab" data-k="imtihon">Ochish</button></div>` : ''}
-<h2>Oldindagilar</h2>${s.top.slice(0, 3).map(li).join('') || '<p class="mut">Hali hech kim ball to‘plamagan. Birinchi bo‘ling.</p>'}<p></p><button class="ghost" data-a="tab" data-k="reyting">To‘liq reyting</button></div>`);
+<h2>Oldindagilar</h2>${s.top.slice(0, 3).map(li).join('') || '<p class="mut">Hali hech kim ball to‘plamagan. Birinchi bo‘ling.</p>'}<p></p><button class="ghost" data-a="tab" data-k="reyting">Jamoa va reyting</button></div>`);
 };
 const tick = (a, x) => `<button class="tick" data-a="${a}" data-k="${h(x.k)}" aria-pressed="${!!x.done}"><i>${x.done ? '✓' : ''}</i><span>${h(x.t)}</span></button>`;
 const li = (x, i) => `<div class="li${x.me ? ' me' : ''}"><b class="n">${i + 1}</b><div><h3>${h(x.name)}</h3><small class="mut">${h(x.dept)}</small></div><b>${x.pts}</b></div>`;
-const top = () => show(`<div class="hero">${brand}<h1>Jamoa reytingi</h1><p class="mut">Ball dars, test, topshiriq va konspekt uchun beriladi.</p></div><div class="wrap" style="padding-top:12px">${S.me.staff.top.map(li).join('') || '<p class="mut">Hali hech kim ball to‘plamagan. Birinchi dars va testdan keyin reyting shu yerda chiqadi.</p>'}</div>`);
+const rating = () => S.me.staff.top.map(li).join('') || '<p class="mut">Hali hech kim ball to‘plamagan. Birinchi dars va testdan keyin reyting shu yerda chiqadi.</p>';
+/* Jamoa: hamma xodim ko‘radigan ro‘yxat, shaxsiy sahifa va «Rahmat» */
+const getTeam = async () => { if (!S.team) S.team = await api('team'); return S.team; };
+const grid = (a, act) => `<div class="pg">${a.map(x => `<button class="pc" data-a="${act}" data-k="${h(act === 'who' ? x.tg : x.id)}">${ava(x.id, x.name, 'xl')}<b>${h(x.name)}</b><small>${h(x.role)}</small><em>${since(x.start)}</em>${x.risk && x.risk.length ? '<u title="E’tibor kerak">!</u>' : ''}</button>`).join('')}</div>`;
+const byDept = a => [...new Set(a.map(x => x.dept || 'Boshqa'))].map(d => [d, a.filter(x => (x.dept || 'Boshqa') === d)]).sort((p, q) => q[1].length - p[1].length);
+const team = async () => {
+  const seg = `<div class="seg"><button class="${S.ts === 'jamoa' ? '' : 'ghost'}" data-a="tseg" data-k="jamoa">Jamoa</button><button class="${S.ts === 'reyting' ? '' : 'ghost'}" data-a="tseg" data-k="reyting">Reyting</button></div>`;
+  if (S.ts === 'reyting') return show(`<div class="hero">${brand}<h1>Reyting</h1><p class="mut">Ball dars, test, topshiriq va konspekt uchun beriladi.</p></div><div class="wrap up2">${seg}<p></p>${rating()}</div>`);
+  if (!S.team) { show(`<div class="hero">${brand}<h1>Jamoamiz</h1></div><div class="wrap"><p class="mut">Yuklanmoqda…</p></div>`); try { await getTeam(); } catch (e) { return toast(e.message); } if (S.tab !== 'reyting') return; }
+  if (S.tm) return mate();
+  const l = S.team.list, br = S.team.branches.filter(b => l.some(x => x.branch === b)), cur = l.filter(x => !S.tb || x.branch === S.tb), fresh = l.filter(x => x.isNew);
+  show(`<div class="hero">${brand}<h1>Jamoamiz</h1><p class="mut">${l.length} kishi${br.length ? ', ' + br.length + ' filial' : ''}</p></div><div class="wrap up2">${seg}
+${br.length > 1 ? `<div class="scroll" style="margin-top:14px"><button class="${S.tb ? 'ghost' : ''}" data-a="tbr" data-k="">Hammasi</button>${br.map(b => `<button class="${S.tb === b ? '' : 'ghost'}" data-a="tbr" data-k="${h(b)}">${h(b)}</button>`).join('')}</div>` : ''}
+${fresh.length && !S.tb ? `<h2>Yangi qo‘shilganlar</h2>${grid(fresh, 'mate')}` : ''}${dates(cur)}${byDept(cur).map(([d, a]) => `<h2>${h(d)} <span class="cnt">${a.length}</span></h2>${grid(a, 'mate')}`).join('') || '<p class="mut">Hali hech kim tasdiqlanmagan.</p>'}</div>`);
+};
+const says = b => [['Kuchli tomonim', b.good], ['O‘rganmoqchiman', b.learn], ['Qiziqishim', b.like]].filter(x => x[1]).map(x => `<div class="say"><small>${x[0]}</small><p>${h(x[1])}</p></div>`).join('');
+const mate = () => {
+  const x = S.team.list.find(y => y.id === S.tm); if (!x) { S.tm = null; return team(); }
+  back(A.mateout);
+  show(`<div class="hero pass"><button class="ghost up" data-a="mateout">Jamoa</button>${ava(x.id, x.name, 'xxl')}<h1>${h(x.name)}</h1><p class="mut">${h(x.role)} · ${h(x.dept)}</p><div class="chips"><span>${h(x.branch)}</span><span>${since(x.start)} jamoada</span></div></div>
+<div class="wrap">${says(x.bio) ? `<h2>O‘zi haqida</h2>${says(x.bio)}` : ''}${x.thanks.n ? `<h2>Rahmatlar <span class="cnt">${x.thanks.n}</span></h2>${bars(x.thanks.by, x.thanks.by[0][1])}` : ''}
+${x.me ? '<p></p><button data-a="mine">Pasportimni to‘ldirish</button>' : `<h2>Rahmat ayting</h2><p class="mut">Xabar darrov ${h(x.name.split(' ')[0])}ga boradi.</p><div class="stack">${S.team.why.map(w => `<button class="opt" data-a="thx" data-k="${h(w)}">${h(w)}</button>`).join('')}</div>`}</div>`);
+};
+/* O‘z pasporti */
+const road = p => `<ol class="road">${p.map((x, i) => `<li class="${i === p.length - 1 ? 'now' : ''}"><i></i><div><h3>${h(x.role)}</h3><small class="mut">${[x.dept, x.branch].filter(Boolean).map(h).join(' · ')}</small></div><small>${x.d ? my(x.d) : 'hozir'}</small></li>`).join('')}</ol>`;
+const mine = () => {
+  const s = S.me.staff, b = s.bio;
+  back(A.mineout);
+  show(`<div class="hero pass"><button class="ghost up" data-a="mineout">Orqaga</button>${ava(s.id, s.name, 'xxl')}<h1>${h(s.name)}</h1><p class="mut">${h(s.role)}${s.dept ? ' · ' + h(s.dept) : ''}</p>${s.start ? `<div class="chips">${s.branch ? `<span>${h(s.branch)}</span>` : ''}<span>${since(s.start)} jamoada</span></div>` : ''}</div>
+<div class="wrap"><h2>Rasm</h2>${picbtn}${S.ph[s.id] ? '<p></p><button class="ghost" data-a="picdel">Rasmni o‘chirish</button>' : ''}
+${s.right === 'asoschi' ? '' : `<h2>Yo‘lim</h2>${road(s.path)}`}<h2>O‘zim haqimda</h2><p class="mut">Buni jamoadoshlar ko‘radi.</p><label>Kuchli tomonim<input id="b-good" maxlength="140" placeholder="Masalan: ota-onalar bilan til topishaman" value="${h(b.good)}"></label><label>O‘rganmoqchiman<input id="b-learn" maxlength="140" placeholder="Masalan: CRM bilan tez ishlash" value="${h(b.learn)}"></label><label>Qiziqishim<input id="b-like" maxlength="140" placeholder="Masalan: shaxmat, kitob" value="${h(b.like)}"></label><p></p><button data-a="biosave">Saqlash</button></div>`);
+};
+/** Rasm telefonda 320×320 qilib kesiladi, keyin yuboriladi */
+const shrink = async f => {
+  const u = URL.createObjectURL(f), im = new Image();
+  try { await new Promise((ok, no) => { im.onload = ok; im.onerror = () => no(new Error('Rasm ochilmadi. JPG yoki PNG tanlang.')); im.src = u; }); } finally { URL.revokeObjectURL(u); }
+  const c = document.createElement('canvas'), n = Math.min(im.width, im.height); c.width = c.height = 320;
+  c.getContext('2d').drawImage(im, (im.width - n) / 2, (im.height - n) * .35, n, n, 0, 0, 320, 320);
+  for (const q of [.82, .7, .55, .4]) { const d = c.toDataURL('image/jpeg', q).split(',')[1]; if (d.length <= 45000) return d; }
+  throw new Error('Rasm juda og‘ir. Boshqasini tanlang.');
+};
+const pic = async p => { const s = S.me.staff, r = await api('photo', p); S.ph[s.id] = r.ph[s.id] || ''; buzz('success'); toast(p.del ? 'Rasm o‘chirildi.' : 'Rasm qo‘yildi.'); if (S.my) mine(); else draw(); };
 /* Kitob: mundarija va dars matni */
 const BK = { sotuv: 'Sotuv kitobi', marketing: 'Marketing kitobi' };
+const TP = { sotuv: [[4, 'Sotuv asoslari'], [11, 'Mijozni tushunish'], [17, 'Aloqadan to‘lovgacha'], [20, 'Telefon, Telegram va CRM'], [27, 'Servis va muomala'], [29, 'Saqlab qolish'], [99, 'Rahbarlik va o‘sish']], marketing: [[3, 'Marketing asoslari'], [10, 'Mijoz va bozor'], [17, 'Taklif va matn'], [22, 'Kontent va ijtimoiy tarmoq'], [26, 'Reklama va lid'], [99, 'Raqamlar va reja']] };
+const topic = (b, n) => TP[b].findIndex(x => n <= x[0]);
 const mem = (k, v) => { try { if (v === undefined) return localStorage.getItem('xm_' + k); localStorage.setItem('xm_' + k, v); } catch (e) { return null; } };
 const back = f => { try { TG.BackButton.offClick(S.bk); if (f) { S.bk = f; TG.BackButton.onClick(f); TG.BackButton.show(); } else TG.BackButton.hide(); } catch (e) {} };
 const rich = s => h(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -115,7 +184,7 @@ const books = async () => {
   const row = x => `<button class="les" data-a="les" data-k="${x[0]}"><b class="n">${x[0] < 100 ? x[0] : '+'}</b><span>${h(x[1])}</span></button>`;
   show(`<div class="hero">${brand}<h1>Darslar</h1><p class="mut">${BK[b]}: ${les.length} dars, har darsda matn, video va test.</p></div><div class="wrap" style="padding-top:18px">
 <div class="row">${Object.keys(BK).map(k => `<button class="${k === b ? '' : 'ghost'}" data-a="book" data-k="${k}">${k === 'sotuv' ? 'Sotuv' : 'Marketing'}</button>`).join('')}</div>
-${cur ? `<h2>To‘xtagan joyingiz</h2>${row(cur)}` : ''}${ext.length ? `<h2>Ish paytida kerak bo‘ladi</h2>${ext.map(row).join('')}` : ''}<h2>Darslar</h2>${les.map(row).join('')}</div>`);
+${cur ? `<h2>To‘xtagan joyingiz</h2>${row(cur)}` : ''}${ext.length ? `<h2>Ish paytida kerak bo‘ladi</h2>${ext.map(row).join('')}` : ''}${TP[b].map(([, t], i) => { const a = les.filter(x => topic(b, x[0]) === i); return a.length ? `<h2>${h(t)} <span class="cnt">${a.length}</span></h2>${a.map(row).join('')}` : ''; }).join('')}</div>`);
 };
 const lesson = () => {
   const l = S.les, b = S.book, les = S.toc[b].filter(x => x[0] < 100), nx = les.find(x => x[0] === l.n + 1), ext = l.n > 100;
@@ -130,11 +199,18 @@ ${ext ? '' : `<p></p><a class="btn hot" href="${API}?b=${b}&l=${l.n}" data-a="li
 
 /* Videolar */
 const yt = u => (String(u).match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
+const seen = () => { try { return JSON.parse(mem('korildi') || '{}'); } catch (e) { return {}; } };
 const videos = async () => {
   if (!S.vid) { show(`<div class="hero">${brand}<h1>Videolar</h1></div><div class="wrap"><p class="mut">Yuklanmoqda…</p></div>`); try { S.vid = (await api('videos')).list; } catch (e) { return toast(e.message); } if (S.tab !== 'video') return; }
-  const g = [...new Set(S.vid.map(x => x.g))], cur = g.includes(S.vg) ? S.vg : g[0], list = S.vid.filter(x => x.g === cur), nm = { sotuv: 'Sotuv', marketing: 'Marketing' };
-  show(`<div class="hero">${brand}<h1>Videolar</h1><p class="mut">${S.vid.length} ta video, darslar tartibida.</p></div><div class="wrap" style="padding-top:18px"><div class="scroll">${g.map(k => `<button class="${k === cur ? '' : 'ghost'}" data-a="vgroup" data-k="${h(k)}">${h(nm[k] || k)} · ${S.vid.filter(x => x.g === k).length}</button>`).join('')}</div>
-<div class="vids">${list.map(x => { const i = yt(x.u); return `<a class="vcard" href="${h(x.u)}" data-a="link"><span class="th">${i ? `<img loading="lazy" alt="" onerror="this.remove()" src="https://i.ytimg.com/vi/${i}/mqdefault.jpg">` : ''}<i aria-hidden="true">▶</i></span><b>${h(x.t)}</b><small>${x.n && x.n < 100 ? x.n + '-dars. ' : ''}${h(x.s)}</small></a>`; }).join('')}</div></div>`);
+  const own = S.vid.filter(x => !BK[x.g]), kinds = [['sotuv', 'Sotuv'], ['marketing', 'Marketing'], ['xm', 'XMath ishi']], my0 = own.length ? 'xm' : S.me.staff.dept === 'Marketing' ? 'marketing' : 'sotuv', cur = S.vg || my0, done = seen();
+  const shelves = cur === 'xm' ? [...new Set(own.map(x => x.g))].map(g => [g, own.filter(x => x.g === g)]) : TP[cur].map(([, t], i) => [t, S.vid.filter(x => x.g === cur && topic(cur, x.n) === i)]).filter(x => x[1].length);
+  const card = (x, i) => { const y = yt(x.u); return `<a class="vcard" href="${h(x.u)}" data-a="link" data-v="${h(x.u)}" data-q="${h(x.t + ' ' + x.s)}"><span class="th c${i % 6}">${y ? `<img loading="lazy" alt="" onerror="this.remove()" src="https://i.ytimg.com/vi/${y}/mqdefault.jpg">` : ''}<i aria-hidden="true">▶</i>${done[x.u] ? '<em>✓ Ko‘rildi</em>' : ''}</span><b>${h(x.t)}</b><small>${x.n && x.n < 100 ? x.n + '-dars. ' : ''}${h(x.s)}</small></a>`; };
+  const all = shelves.reduce((n, x) => n + x[1].length, 0), ok = shelves.reduce((n, x) => n + x[1].filter(v => done[v.u]).length, 0), open = shelves.find(x => x[0] === S.vt);
+  if (open) back(() => A.vtopic('')); else back();
+  show(`<div class="hero">${open ? '<button class="ghost up" data-a="vtopic" data-k="">Hamma mavzular</button>' : brand}<h1>${open ? h(open[0]) : 'Videolar'}</h1>${all ? `<p class="mut">${open ? open[1].length + ' ta video' : `${all} tadan ${ok} tasi ko‘rildi`}</p>${open ? '' : `<div class="bar" style="margin-top:12px"><i style="width:${ok * 100 / all}%"></i></div>`}` : ''}</div><div class="wrap up2">${open ? `<div class="vids">${open[1].map(card).join('')}</div>` : `<div class="seg s3">${kinds.map(([k, t]) => `<button class="${k === cur ? '' : 'ghost'}" data-a="vgroup" data-k="${k}">${t}</button>`).join('')}</div>
+${all > 6 ? '<label>Qidirish<input id="vq" type="search" placeholder="Masalan: qo‘ng‘iroq"></label>' : ''}<div class="vids" id="vres" hidden></div><div id="vsh">${shelves.map(([t, a]) => `<div class="sh"><h2>${h(t)} <span class="cnt">${a.length}</span></h2>${a.length > 2 ? `<button class="lnk" data-a="vtopic" data-k="${h(t)}">Hammasi</button>` : ''}</div><div class="shelf">${a.map(card).join('')}</div>`).join('') || '<div class="card sky"><h3>O‘zimizning videolar shu yerda bo‘ladi</h3><p>Filial bilan tanishuv, jadvallar bilan ishlash va har lavozimning ish kuni. Suratga olingach mavzusi bo‘yicha joylanadi.</p></div>'}</div>`}</div>`);
+  const f = $('vq'), flat = t => t.toLowerCase().replace(/[‘’ʻʼ'`]/g, '');
+  if (f) f.addEventListener('input', () => { const q = flat(f.value.trim()), l = q ? S.vid.filter(x => flat(x.t + ' ' + x.s).includes(q)) : []; $('vsh').hidden = !!q; $('vres').hidden = !q; $('vres').innerHTML = l.map(card).join('') || '<p class="mut">Topilmadi.</p>'; });
 };
 
 /* Imtihon */
@@ -178,10 +254,12 @@ const none = v => v === null || v === undefined ? '—' : v;
 const panel = async () => {
   if (!S.panel) { show(`<div class="hero">${brand}<h1>Boshqaruv</h1></div><div class="wrap"><p class="mut">Yuklanmoqda…</p></div>`); try { S.panel = await api('panel'); } catch (e) { return toast(e.message); } if (S.tab !== 'panel') return; }
   if (S.who) return pcard();
+  if (S.br && S.sec === 'jamoa') return branch();
+  back();
   const p = S.panel, need = p.cands.filter(c => c.next).length + p.wait.length, risk = p.people.filter(x => x.risk.length).length;
-  const sec = [['umumiy', 'Analitika'], ['xodimlar', 'Xodimlar'], ['nomzod', 'Nomzodlar' + (need ? ' · ' + need : '')], ['taklif', 'Yangi odam']];
+  const sec = [['jamoa', 'Filiallar'], ['umumiy', 'Analitika'], ['nomzod', 'Nomzodlar' + (need ? ' · ' + need : '')], ['taklif', 'Yangi odam']];
   show(`<div class="hero">${brand}<h1>Boshqaruv</h1><div class="kpi"><div><b>${p.stats.on}</b><small>xodim</small></div><div><b>${need}</b><small>qaror kutyapti</small></div><div><b>${risk}</b><small>e’tibor kerak</small></div></div></div>
-<div class="wrap" style="padding-top:18px"><div class="seg">${sec.map(([k, t]) => `<button class="${S.sec === k ? '' : 'ghost'}" data-a="sec" data-k="${k}">${t}</button>`).join('')}</div>${({ umumiy: stats, xodimlar: people, nomzod: queue, taklif: invite }[S.sec] || stats)()}</div>`);
+<div class="wrap" style="padding-top:18px"><div class="seg">${sec.map(([k, t]) => `<button class="${S.sec === k || (k === 'jamoa' && S.sec === 'xodimlar') ? '' : 'ghost'}" data-a="sec" data-k="${k}">${t}</button>`).join('')}</div>${({ umumiy: stats, jamoa: branches, xodimlar: people, nomzod: queue, taklif: invite }[S.sec] || branches)()}</div>`);
   const f = $('pq'), flat = t => t.toLowerCase().replace(/[‘’ʻʼ'`]/g, '');
   if (f) f.addEventListener('input', () => document.querySelectorAll('#plist .les').forEach(e => { e.hidden = !flat(e.textContent).includes(flat(f.value.trim())); }));
 };
@@ -197,10 +275,29 @@ const stats = () => {
 <h2>Filiallar</h2>${bars(list(s.branch), s.on)}<h2>Bo‘limlar</h2>${bars(list(s.dept), s.on)}
 <h2>Ketganlar</h2><p>Shu yil <b>${s.gone}</b> kishi ketdi, shundan <b>${s.gone90}</b> kishi birinchi 90 kunda.</p>`;
 };
-const pli = x => `<button class="les" data-a="who" data-k="${h(x.tg)}"><span>${h(x.name)}<small class="mut">${h(x.role)} · ${h(x.branch)}</small>${x.risk.length ? `<small class="warn">${h(x.risk.join(', '))}</small>` : ''}</span><em class="tag${x.stage === 'off' ? ' hot' : ''}">${SG[x.stage]}</em></button>`;
+const pli = x => `<button class="les" data-a="who" data-k="${h(x.tg)}">${ava(x.id, x.name)}<span>${h(x.name)}<small class="mut">${h(x.role)}${x.branch ? ' · ' + h(x.branch) : ''}</small>${x.risk.length ? `<small class="warn">${h(x.risk.join(', '))}</small>` : ''}</span><em class="tag${x.stage === 'off' ? ' hot' : ''}">${SG[x.stage]}</em></button>`;
+/* Filiallar → filial → xodim pasporti */
+const SK = ['Mas’uliyat', 'Kasbiy bilim', 'Muloqot', 'Tartib va muddat', 'Tashabbus', 'Jamoada ishlash'];
+const HELP = [['sotuv', 4], ['sotuv', 15], ['sotuv', 13], ['sotuv', 20], ['marketing', 25], ['marketing', 28]]; // mezon → foydali dars
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null, one = n => n === null ? '—' : n.toFixed(1).replace('.', ',');
+const inBr = b => S.panel.people.filter(x => x.stage !== 'gone' && (x.branch || 'Markaz') === b);
+const tenure = a => { const m = a.filter(x => x.start && x.start <= now()).map(x => months(x.start)); return m.length ? since0(mean(m)) : '—'; };
+const since0 = m => m < 1 ? '1 oygacha' : m < 12 ? Math.round(m) + ' oy' : one(m / 12) + ' yil';
+const branches = () => {
+  const p = S.panel, names = S.me.opt.branches.concat('Markaz').filter(b => p.right === 'menejer' ? b === S.me.staff.branch : b !== 'Markaz' || inBr(b).length), all = p.people.filter(x => x.stage !== 'gone'), due = all.filter(x => x.due);
+  return `<div class="stack" style="margin-top:16px">${names.map((b, i) => { const a = inBr(b), d = byDept(a), r = a.filter(x => x.risk.length).length, c = p.cands.filter(x => x.branch === b && x.next).length; return `<button class="brc c${i % 6}" data-a="br" data-k="${h(b)}"><span class="t"><b>${h(b)}</b><strong>${a.length}</strong></span><span class="stk">${a.slice(0, 6).map(x => ava(x.id, x.name)).join('')}${a.length > 6 ? `<span class="ava more">+${a.length - 6}</span>` : ''}${a.length ? '' : '<small>Hali hech kim qo‘shilmagan</small>'}</span>${a.length ? `<span class="mix">${d.map(([n, l], k) => `<i class="m${k % 6}" style="flex:${l.length}"></i>`).join('')}</span><span class="leg">${d.map(([n, l], k) => `<small><i class="m${k % 6}"></i>${h(n)} ${l.length}</small>`).join('')}</span><small>O‘rtacha staj ${tenure(a)}${r ? ` · ${r} kishiga e’tibor kerak` : ''}${c ? ` · ${c} nomzod` : ''}</small>` : ''}</button>`; }).join('')}</div>
+${due.length ? `<div class="card peach"><h3>${due.length} kishini baholash vaqti keldi</h3><p>Har 90 kunda bir marta, har biriga 1 daqiqa.</p><button class="ghost" data-a="pf" data-k="due">Ro‘yxatni ochish</button></div>` : ''}${dates(all)}<p></p><button class="ghost" data-a="pf" data-k="">Hamma xodimlar ro‘yxati</button>`;
+};
+const branch = () => {
+  const b = S.br, a = inBr(b), rated = a.filter(x => x.sk), sk = SK.map((t, i) => [t, mean(rated.map(x => x.sk[i])), i]).sort((x, y) => x[1] - y[1]), low = rated.length && sk[0][1] < 4 ? sk[0] : null;
+  back(A.brout);
+  show(`<div class="hero"><button class="ghost up" data-a="brout">Filiallar</button><h1>${h(b)}</h1><div class="kpi"><div><b>${a.length}</b><small>xodim</small></div><div><b>${tenure(a)}</b><small>o‘rtacha staj</small></div><div><b>${one(mean(rated.map(x => mean(x.sk))))}</b><small>o‘rtacha baho</small></div></div></div>
+<div class="wrap">${byDept(a).map(([d, l]) => `<h2>${h(d)} <span class="cnt">${l.length}</span></h2>${grid(l, 'who')}`).join('') || '<p></p><div class="card sky"><h3>Bu filialda hali hech kim yo‘q</h3><p>Havolani yuboring, xodimlar o‘zini o‘zi kiritadi.</p><button data-a="sec" data-k="taklif">Havolani olish</button></div>'}
+${dates(a)}${rated.length ? `<h2>Jamoa kuchi</h2>${sk.slice().reverse().map(([t, v]) => `<div class="br"><span>${t}</span><b>${one(v)}</b><i style="width:${v * 20}%"></i></div>`).join('')}<p class="mut">${rated.length} kishining bahosi bo‘yicha, 5 balldan.</p>${low ? `<div class="card peach"><h3>Birga o‘rganish uchun: ${low[0].toLowerCase()}</h3><p>Filialning eng past ko‘rsatkichi. Shu darsni jamoa bo‘lib o‘qish foyda beradi.</p><button class="ghost" data-a="help" data-k="${low[2]}">Darsni ochish</button></div>` : ''}` : ''}</div>`);
+};
 const people = () => {
-  const p = S.panel, f = S.pf, all = p.people, n = k => all.filter(x => k === 'risk' ? x.risk.length : x.stage === k).length, list = all.filter(x => !f ? x.stage !== 'gone' : f === 'risk' ? x.risk.length : x.stage === f);
-  return `<div class="scroll" style="margin-top:12px"><button class="${f ? 'ghost' : ''}" data-a="pf" data-k="">Hammasi · ${all.filter(x => x.stage !== 'gone').length}</button>${['risk'].concat(Object.keys(SG)).filter(n).map(k => `<button class="${f === k ? '' : 'ghost'}" data-a="pf" data-k="${k}">${k === 'risk' ? 'E’tibor kerak' : SG[k]} · ${n(k)}</button>`).join('')}</div>
+  const p = S.panel, f = S.pf, all = p.people, hit = (x, k) => k === 'risk' ? x.risk.length : k === 'due' ? x.due : x.stage === k, n = k => all.filter(x => hit(x, k)).length, list = all.filter(x => !f ? x.stage !== 'gone' : hit(x, f));
+  return `<div class="scroll" style="margin-top:12px"><button class="${f ? 'ghost' : ''}" data-a="pf" data-k="">Hammasi · ${all.filter(x => x.stage !== 'gone').length}</button>${['risk', 'due'].concat(Object.keys(SG)).filter(n).map(k => `<button class="${f === k ? '' : 'ghost'}" data-a="pf" data-k="${k}">${{ risk: 'E’tibor kerak', due: 'Baholash kerak' }[k] || SG[k]} · ${n(k)}</button>`).join('')}</div>
 ${all.length > 6 ? '<label>Qidirish<input id="pq" type="search" placeholder="Ism, lavozim yoki filial"></label>' : ''}<div id="plist">${list.map(pli).join('') || '<p class="mut">Hozircha hech kim yo‘q. «Yangi odam» bo‘limidan havola yuboring.</p>'}</div>`;
 };
 const invite = () => {
@@ -208,34 +305,49 @@ const invite = () => {
   return `<h2>Hozirgi xodim</h2>${one('jamoa', 'Jamoa a’zosi o‘zini kiritadi', 'Ism, telefon, filial, lavozim va ishga kirgan kunini yozadi. Siz tasdiqlagach ilova ochiladi.')}
 <h2>Ishga kirmoqchi bo‘lgan odam</h2>${one('ish', 'Nomzod o‘zi ariza beradi', '5 daqiqalik savol-javob, keyin suhbat vaqtini o‘zi tanlaydi.')}${br.slice(0, 2).map((b, i) => one('ish_' + (i + 1), b, 'Shu filial eshigiga yoki e’loniga: filiali tanlangan holda ochiladi.')).join('')}`;
 };
+const radar = (now0, old0) => {
+  const P = (i, v) => { const t = Math.PI * (i / 3 - .5); return [160 + Math.cos(t) * v * 17, 112 + Math.sin(t) * v * 17]; }, poly = a => a.map((v, i) => P(i, v).map(z => z.toFixed(1)).join(',')).join(' ');
+  return `<svg class="radar" viewBox="-24 0 368 224" role="img" aria-label="${SK.map((t, i) => t + ' ' + now0[i]).join(', ')}">${[1, 2, 3, 4, 5].map(v => `<polygon points="${poly(Array(6).fill(v))}" class="g"/>`).join('')}${old0 ? `<polygon points="${poly(old0)}" class="o"/>` : ''}<polygon points="${poly(now0)}" class="v"/>${now0.map((v, i) => { const [x, y] = P(i, v), [a, b] = P(i, 5.75); return `<circle cx="${x}" cy="${y}" r="4"/><text x="${a}" y="${b + (i === 0 ? 0 : i === 3 ? 8 : 4)}" text-anchor="${i === 0 || i === 3 ? 'middle' : i < 3 ? 'start' : 'end'}">${['Mas’uliyat', 'Bilim', 'Muloqot', 'Tartib', 'Tashabbus', 'Jamoa'][i]} ${v}</text>`; }).join('')}</svg>`;
+};
+const sides = x => `<div class="two"><div class="card mint"><h3>Kuchli tomonlari</h3>${x.good.map(([t, w]) => `<p>${h(t)}<small>${h(w)}</small></p>`).join('') || '<p>Baholangach shu yerda chiqadi.</p>'}</div><div class="card peach"><h3>O‘sadigan tomonlari</h3>${x.grow.map(([t, w]) => `<p>${h(t)}<small>${h(w)}</small></p>`).join('') || `<p>${x.rates.length ? 'Hozircha yo‘q.' : 'Baholangach shu yerda chiqadi.'}</p>`}</div></div>`;
 const pcard = () => {
-  const x = S.who, c = x.can, o = S.me.opt, stp = x.steps.filter(s => s.who === 'rahbar'), own = x.steps.filter(s => s.who === 'xodim'), today = new Date(Date.now() + 18e6).toISOString().slice(0, 10), left = x.steps.filter(s => !s.done && (x.stage === 're' || s.who === 'rahbar')).length;
+  const x = S.who, c = x.can, o = S.me.opt, stp = x.steps.filter(s => s.who === 'rahbar'), own = x.steps.filter(s => s.who === 'xodim'), today = now(), left = x.steps.filter(s => !s.done && (x.stage === 're' || s.who === 'rahbar')).length, r = x.rates[0], weak = r ? r.s.map((v, i) => [v, i]).filter(v => v[0] <= 3).sort((p, q) => p[0] - q[0]).slice(0, 2) : [];
   back(A.whoout);
   const st = s => c.step ? `<button class="tick" data-a="pstep" data-k="${h(s.k)}" aria-pressed="${!!s.done}"><i>${s.done ? '✓' : ''}</i><span>${h(s.t)}<small class="${!s.done && s.due < today ? 'warn' : 'mut'}">${s.done ? dmy(s.done) + ' bajarildi' : dmy(s.due) + (s.due < today ? ', kechikdi' : ' gacha')}</small></span></button>` : `<p>${s.done ? '✓ ' : ''}${h(s.t)}</p>`;
-  show(`<div class="hero"><button class="ghost up" data-a="whoout">Xodimlar</button><h1 style="font-size:28px">${h(x.name)}</h1><p class="mut">${h(x.role)} · ${h(x.dept)}${x.branch ? ' · ' + h(x.branch) : ''}</p><p><span class="tag" style="color:var(--ink)">${SG[x.stage]}</span>${x.right !== 'xodim' ? ` <span class="tag hot">${RT[x.right]}</span>` : ''}</p><div class="kpi"><div><b>${x.pts}</b><small>ball</small></div><div><b>${x.exams[0] ? x.exams[0].pct + '%' : '—'}</b><small>oxirgi imtihon</small></div><div><b>${x.day === null || x.day < 1 ? '—' : x.day}</b><small>kundan beri jamoada</small></div></div></div>
-<div class="wrap">${x.risk.length ? `<div class="box xato"><h3>E’tibor kerak</h3><p>${h(x.risk.join(', '))}</p></div>` : ''}
-${stp.length ? `<h2>${{ pre: 'Ish boshlashdan oldin', re: 'Yangi joyga o‘tish', off: 'Ish topshirish' }[x.stage] || 'Kirishish yo‘li'}</h2>${x.stage === 'off' ? `<p class="mut">Oxirgi ish kuni: ${dmy(x.lastDay)}</p>` : ''}${stp.map(st).join('')}${own.length ? `<h3 style="margin-top:18px">Xodimning o‘z qadamlari</h3>${own.map(s => `<p class="${s.done ? '' : 'mut'}">${s.done ? '✓' : '○'} ${h(s.t)}</p>`).join('')}` : ''}${c.end && (x.stage === 'off' || x.stage === 're') ? `<p></p><button class="hot" data-a="pend"${left && !(x.stage === 'off' && c.fire) ? ' disabled' : ''}>${x.stage === 're' ? 'O‘tish tugadi' : 'Kirishni yopish'}${left ? ` · ${left} ta qoldi` : ''}</button>` : ''}` : ''}
-<h2>O‘qishi</h2>${x.onb ? bars([['Birinchi 10 kun vazifalari', x.onb.done + ' / ' + x.onb.n]], 0).replace('width:0%', `width:${x.onb.n ? x.onb.done * 100 / x.onb.n : 0}%`) : ''}${x.books.map(b => `<div class="br"><span>${BK[b.b]}</span><b>${b.ok} / ${b.n}</b><i style="width:${b.n ? b.ok * 100 / b.n : 0}%"></i></div>`).join('') || '<p class="mut">Kitob saytidagi hisobi hali ulanmagan. U yerda ham shu ism-familiya bilan ro‘yxatdan o‘tishi kerak.</p>'}${x.last === null ? '' : `<p class="mut">Oxirgi marta ${x.last ? x.last + ' kun oldin' : 'bugun'} o‘qigan.</p>`}
-<h2>Imtihonlari</h2>${x.exams.map(e => `<div class="li"><div>${dmy(e.day)}</div><b>${e.pct}%</b><span class="tag${e.ok ? '' : ' hot'}">${e.ok ? 'O‘tdi' : 'O‘tmadi'}</span></div>`).join('') || '<p class="mut">Hali topshirmagan.</p>'}${x.exam && x.stage !== 'gone' ? `<p class="mut">Keyingisi: ${dmy(x.exam)}</p>` : ''}
-<h2>Ma’lumoti</h2><div class="li"><div><small class="mut">Telefon</small><h3>${x.phone ? `<a href="tel:${h(x.phone)}">${h(x.phone)}</a>` : '—'}</h3></div>${x.user ? `<button class="fix ghost" style="width:auto" data-a="tg" data-k="${h(x.user)}">Yozish</button>` : ''}</div><div class="li"><div><small class="mut">Tug‘ilgan kun</small><h3>${dmy(x.born) || '—'}</h3></div><div><small class="mut">Ishga kirgan</small><h3>${dmy(x.start) || '—'}</h3></div></div>${x.buddy ? `<div class="li"><div><small class="mut">Hamrohi</small><h3>${h(x.buddy)}</h3></div></div>` : ''}
+  const f = S.rate || (S.rate = { s: [], good: '', grow: '' });
+  const page = {
+    pasport: () => `${x.risk.length ? `<div class="box xato"><h3>E’tibor kerak</h3><p>${h(x.risk.join(', '))}</p></div>` : ''}${sides(x)}<h2>Jamoadagi yo‘li</h2>${road(x.path)}${says(x.bio) ? `<h2>O‘zi haqida yozgani</h2>${says(x.bio)}` : ''}${x.thanks.n ? `<h2>Jamoadoshlar rahmati <span class="cnt">${x.thanks.n}</span></h2>${bars(x.thanks.by, x.thanks.by[0][1])}` : ''}
+<h2>Ma’lumoti</h2><div class="li"><div><small class="mut">Telefon</small><h3>${x.phone ? `<a href="tel:${h(x.phone)}">${h(x.phone)}</a>` : '—'}</h3></div>${x.user ? `<button class="fix ghost" style="width:auto" data-a="tg" data-k="${h(x.user)}">Yozish</button>` : ''}</div><div class="li"><div><small class="mut">Tug‘ilgan kun</small><h3>${dmy(x.born) || '—'}</h3></div><div><small class="mut">Ishga kirgan</small><h3>${dmy(x.start) || '—'}</h3></div></div>${x.buddy ? `<div class="li"><div><small class="mut">Hamrohi</small><h3>${h(x.buddy)}</h3></div></div>` : ''}`,
+    baho: () => `${r ? `${radar(r.s, x.rates[1] && x.rates[1].s)}<p class="mut" style="text-align:center">${dmy(r.day)}, ${h(r.by)}${x.rates[1] ? '. Uzuq chiziq: oldingi baho' : ''}</p>` : '<div class="card sky"><h3>Hali baholanmagan</h3><p>Oltita mezon, 1 daqiqa. Shundan keyin kuchli va o‘sadigan tomonlari o‘zi chiqadi.</p></div>'}
+${weak.length ? `<h2>O‘sishi uchun darslar</h2>${weak.map(([, i]) => `<button class="les" data-a="help" data-k="${i}"><b class="n">${HELP[i][1]}</b><span>${SK[i]}<small class="mut">${BK[HELP[i][0]]}, ${HELP[i][1]}-dars</small></span></button>`).join('')}` : ''}
+${c.rate ? `<h2>${r ? 'Yangi baho' : 'Baholash'}</h2><p class="mut">1 — juda past, 3 — me’yorda, 5 — namuna. Bahoni faqat rahbarlar ko‘radi.</p>${SK.map((t, i) => `<div class="rt"><b id="rl${i}">${t}</b><div role="group" aria-labelledby="rl${i}">${[1, 2, 3, 4, 5].map(v => `<button data-a="rset" data-k="${i}-${v}" aria-pressed="${f.s[i] === v}">${v}</button>`).join('')}</div></div>`).join('')}<label>Eng kuchli tomoni<input id="r-good" maxlength="200" placeholder="Bitta aniq misol bilan" value="${h(f.good)}"></label><label>Nimani yaxshilashi kerak<input id="r-grow" maxlength="200" placeholder="Keyingi 90 kun uchun bitta ish" value="${h(f.grow)}"></label><p></p><button class="hot" data-a="rsave">Bahoni saqlash</button>` : ''}
+${x.rates.length > 1 ? `<h2>Oldingi baholar</h2>${x.rates.slice(1).map(q => `<div class="li"><div><h3>${dmy(q.day)}</h3><small class="mut">${h(q.by)}</small></div><b>${one(mean(q.s))}</b></div>`).join('')}` : ''}`,
+    oqish: () => `<h2>O‘qishi</h2>${x.onb ? bars([['Birinchi 10 kun vazifalari', x.onb.done + ' / ' + x.onb.n]], 0).replace('width:0%', `width:${x.onb.n ? x.onb.done * 100 / x.onb.n : 0}%`) : ''}${x.books.map(b => `<div class="br"><span>${BK[b.b]}</span><b>${b.ok} / ${b.n}</b><i style="width:${b.n ? b.ok * 100 / b.n : 0}%"></i></div>`).join('') || '<p class="mut">Kitob saytidagi hisobi hali ulanmagan. U yerda ham shu ism-familiya bilan ro‘yxatdan o‘tishi kerak.</p>'}${x.last === null ? '' : `<p class="mut">Oxirgi marta ${x.last ? x.last + ' kun oldin' : 'bugun'} o‘qigan.</p>`}
+<h2>Imtihonlari</h2>${x.exams.map(e => `<div class="li"><div>${dmy(e.day)}</div><b>${e.pct}%</b><span class="tag${e.ok ? '' : ' hot'}">${e.ok ? 'O‘tdi' : 'O‘tmadi'}</span></div>`).join('') || '<p class="mut">Hali topshirmagan.</p>'}${x.exam && x.stage !== 'gone' ? `<p class="mut">Keyingisi: ${dmy(x.exam)}</p>` : ''}`,
+    ish: () => `${stp.length ? `<h2>${{ pre: 'Ish boshlashdan oldin', re: 'Yangi joyga o‘tish', off: 'Ish topshirish' }[x.stage] || 'Kirishish yo‘li'}</h2>${x.stage === 'off' ? `<p class="mut">Oxirgi ish kuni: ${dmy(x.lastDay)}</p>` : ''}${stp.map(st).join('')}${own.length ? `<h3 style="margin-top:18px">Xodimning o‘z qadamlari</h3>${own.map(s => `<p class="${s.done ? '' : 'mut'}">${s.done ? '✓' : '○'} ${h(s.t)}</p>`).join('')}` : ''}${c.end && (x.stage === 'off' || x.stage === 're') ? `<p></p><button class="hot" data-a="pend"${left && !(x.stage === 'off' && c.fire) ? ' disabled' : ''}>${x.stage === 're' ? 'O‘tish tugadi' : 'Kirishni yopish'}${left ? ` · ${left} ta qoldi` : ''}</button>` : ''}` : ''}
 ${c.right ? `<h2>Ilovadagi huquqi</h2><div class="stack">${['xodim', 'menejer', 'hr'].map(k => `<button class="opt" data-a="pright" data-k="${k}" aria-pressed="${x.right === k}"><b>${RT[k]}</b><small>${RD[k]}</small></button>`).join('')}</div>` : ''}
-${c.edit ? `<details><summary><div><h3>Lavozim, filial yoki hamrohni o‘zgartirish</h3></div></summary><div><label>Filial<select id="e-branch">${opts(o.branches, x.branch)}</select></label><label>Bo‘lim<select id="e-dept">${opts(o.depts, x.dept)}</select></label><label>Lavozim<select id="e-role">${opts(o.roles, x.role)}</select></label><label>Hamrohi<select id="e-buddy">${opts(S.panel.people.filter(y => y.tg !== x.tg && y.stage !== 'gone').map(y => y.name), x.buddy)}</select></label><p class="mut">Lavozim yoki filial o‘zgarsa, yangi joyga o‘tish ro‘yxati o‘zi ochiladi.</p><button data-a="pedit">Saqlash</button></div></details>` : ''}
+${c.edit ? `<details><summary><div><h3>Lavozim, filial yoki hamrohni o‘zgartirish</h3></div></summary><div><label>Filial<select id="e-branch">${opts(o.branches, x.branch)}</select></label><label>Bo‘lim<select id="e-dept">${opts(o.depts, x.dept)}</select></label><label>Lavozim<select id="e-role">${opts(o.roles, x.role)}</select></label><label>Hamrohi<select id="e-buddy">${opts(S.panel.people.filter(y => y.tg !== x.tg && y.stage !== 'gone').map(y => y.name), x.buddy)}</select></label><h3 style="margin-top:20px">Ishni nimadan boshlagan</h3><label>Birinchi bo‘lim<select id="e-dept0">${opts(o.depts, x.first && x.first.dept)}</select></label><label>Birinchi lavozim<select id="e-role0">${opts(o.roles, x.first && x.first.role)}</select></label><p class="mut">Lavozim yoki filial o‘zgarsa, yangi joyga o‘tish ro‘yxati o‘zi ochiladi.</p><button data-a="pedit">Saqlash</button></div></details>` : ''}
 ${c.off ? `<details><summary><div><h3>Ishdan ketish</h3></div></summary><div><label>Sababi<select id="o-why"><option value="oz">O‘zi ketyapti</option>${c.fire ? '<option value="qaror">Markaz qarori</option>' : ''}</select></label><label>Oxirgi ish kuni<input type="date" id="o-last" min="${today}"></label><label>Izoh<textarea id="o-note" rows="3" placeholder="Xodimga ko‘rinmaydi"></textarea></label>${c.fire ? '<p class="mut">«Markaz qarori» tanlansa, xodimga xabar bormaydi. Avval o‘zingiz gaplashasiz, suhbat belgilangach ro‘yxat unga ko‘rinadi.</p>' : ''}<button class="ghost" data-a="poff">Ish topshirishni boshlash</button></div></details>` : ''}
 ${c.back ? '<p></p><button data-a="pback">Jamoaga qaytarish</button>' : ''}
-${x.log.length ? `<h2>Tarixi</h2>${x.log.map(l => `<div class="li"><div><h3 style="font-size:15px">${h(l.t)}</h3><small class="mut">${dmy(l.day)} · ${h(l.by)}${l.note ? '<br>' + h(l.note) : ''}</small></div></div>`).join('')}` : ''}</div>`);
+${x.log.length ? `<h2>Tarixi</h2>${x.log.map(l => `<div class="li"><div><h3 style="font-size:15px">${h(l.t)}</h3><small class="mut">${dmy(l.day)} · ${h(l.by)}${l.note ? '<br>' + h(l.note) : ''}</small></div></div>`).join('')}` : ''}`
+  };
+  show(`<div class="hero pass"><button class="ghost up" data-a="whoout">Orqaga</button>${ava(x.id, x.name, 'xxl')}<h1>${h(x.name)}</h1><p class="mut">${h(x.role)} · ${h(x.dept)}</p><div class="chips">${x.branch ? `<span>${h(x.branch)}</span>` : ''}<span class="${x.stage === 'off' ? 'hot' : ''}">${SG[x.stage]}</span>${x.right !== 'xodim' ? `<span class="hot">${RT[x.right]}</span>` : ''}</div>
+<div class="bento"><div><small>Staj</small><b>${since(x.start)}</b></div><div><small>Baho</small><b>${r ? one(mean(r.s)) : '—'}</b></div><div><small>Imtihon</small><b>${x.exams[0] ? x.exams[0].pct + '%' : '—'}</b></div><div><small>Ball</small><b>${x.pts}</b></div></div></div>
+<div class="wrap up2"><div class="seg s4">${[['pasport', 'Pasport'], ['baho', 'Baho'], ['oqish', 'O‘qish'], ['ish', 'Ish']].map(([k, t]) => `<button class="${S.ps === k ? '' : 'ghost'}" data-a="ps" data-k="${k}">${t}</button>`).join('')}</div>${page[S.ps]()}</div>`);
 };
 
-const grab = () => ['name', 'phone', 'born', 'branch', 'about', 'dept', 'role', 'start'].forEach(k => { const e = $('f-' + k); if (e) S.form[k] = e.value; });
+const grab = () => ['name', 'phone', 'born', 'branch', 'about', 'dept', 'role', 'start', 'dept0', 'role0'].forEach(k => { const e = $('f-' + k); if (e) S.form[k] = e.value; });
 const V = id => ($(id) || {}).value || '';
+const keep = () => { if (S.rate && $('r-good')) { S.rate.good = V('r-good'); S.rate.grow = V('r-grow'); } };
 const A = {
-  tab: k => { S.tab = k; S.les = null; S.who = null; back(); if (k === 'panel') S.panel = null; draw(); },
+  tab: k => { S.tab = k; S.les = null; S.who = null; S.tm = null; S.my = 0; S.br = ''; S.vt = ''; back(); if (k === 'panel') S.panel = null; draw(); },
   role: async k => { S.form.role = k; S.qs = (await api('questions', { role: k })).qs; S.ans = {}; S.i = 0; ask(); },
   ans: k => { S.ans[S.qs[S.i].id] = +k; if (++S.i < S.qs.length) ask(); else { S.i--; apply(); } },
   qback: () => { if (S.i) { S.i--; ask(); } else guest(); },
   send: async () => { grab(); S.form.agree = $('f-agree').checked; S.me = await api('apply', Object.assign({ ans: S.ans }, S.form)); buzz('success'); draw(); },
   again: () => { S.me.mode = 'guest'; S.tab = 'men'; draw(); },
   slot: async k => { S.me = await api('slot', { slot: k }); buzz('success'); draw(); },
-  join: async () => { grab(); S.me = await api('join', S.form); draw(); },
+  join: async () => { grab(); S.form.pic = $('f-pic').checked; S.me = await api('join', S.form); draw(); },
   book: k => { S.book = k; mem('kitob', k); draw(); },
   les: async k => { S.les = await api('lesson', { b: S.book, n: +k }); if (+k < 100) mem('dars_' + S.book, k); lesson(); },
   lesout: () => { S.les = null; back(); draw(); },
@@ -247,14 +359,32 @@ const A = {
   xend: async () => { const left = S.exam.qs.length - Object.keys(S.exam.ans).length; if (left && !S.exam.warn) { S.exam.warn = 1; return toast(left + ' ta savol javobsiz. Shunday tugatish uchun yana bosing.'); } await xend(); },
   filter: k => { S.f = k; panel(); },
   vgroup: k => { S.vg = k; draw(); },
+  vtopic: k => { S.vt = k; draw(); },
+  tseg: k => { S.ts = k; draw(); },
+  tbr: k => { S.tb = k; draw(); },
+  mate: k => { S.tm = +k; mate(); },
+  mateout: () => { S.tm = null; back(); draw(); },
+  thx: async k => { S.team = await api('thanks', { id: S.tm, why: k }); buzz('success'); toast('Rahmatingiz yuborildi.'); mate(); },
+  mine: () => { S.my = 1; mine(); },
+  mineout: () => { S.my = 0; back(); draw(); },
+  pictg: () => pic({ src: 'tg' }),
+  picdel: () => pic({ del: true }),
+  picfile: () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => i.files[0] && run(null, async () => pic({ data: await shrink(i.files[0]) })); i.click(); },
+  biosave: async () => { S.me.staff = (await api('bio', { good: V('b-good'), learn: V('b-learn'), like: V('b-like') })).staff; S.team = null; buzz('success'); toast('Saqlandi.'); mine(); },
+  br: k => { S.br = k; panel(); },
+  brout: () => { S.br = ''; back(); panel(); },
+  ps: k => { keep(); S.ps = k; pcard(); },
+  rset: (k, b) => { const [i, v] = k.split('-').map(Number); S.rate.s[i] = v; [...b.parentNode.children].forEach((e, n) => e.setAttribute('aria-pressed', n + 1 === v)); },
+  rsave: async () => { keep(); if (SK.some((_, i) => !S.rate.s[i])) return toast('Oltita mezonning hammasini baholang.'); await A.upd('rate', { s: S.rate.s, good: S.rate.good, grow: S.rate.grow }, 'Baho saqlandi.'); S.rate = null; pcard(); },
+  help: async k => { const [b, n] = HELP[+k]; if (!S.toc) S.toc = await api('toc'); S.who = null; S.br = ''; S.tab = 'kitob'; S.book = b; tabs(); await A.les(n); },
   step: async (k, b) => { const y = scrollY; S.me.staff = (await api('step', { k, on: b.getAttribute('aria-pressed') !== 'true' })).staff; draw(); scrollTo(0, y); },
-  sec: k => { S.sec = k; S.pf = ''; panel(); },
+  sec: k => { S.sec = k; S.pf = ''; S.br = ''; panel(); },
   pf: k => { S.sec = 'xodimlar'; S.pf = k; panel(); },
-  who: async k => { S.who = await api('person', { tg: k }); pcard(); },
+  who: async k => { S.who = await api('person', { tg: k }); S.ps = S.pf === 'due' ? 'baho' : 'pasport'; S.rate = null; pcard(); },
   whoout: () => { S.who = null; S.panel = null; back(); panel(); },
   upd: async (a, p, t) => { const y = scrollY; S.who = await api(a, Object.assign({ tg: S.who.tg }, p)); pcard(); if (a === 'pstep') scrollTo(0, y); buzz('success'); if (t) toast(t); },
   pstep: (k, b) => A.upd('pstep', { k, on: b.getAttribute('aria-pressed') !== 'true' }),
-  pedit: () => A.upd('pedit', { branch: V('e-branch'), dept: V('e-dept'), role: V('e-role'), buddy: V('e-buddy') }, 'Saqlandi.'),
+  pedit: () => A.upd('pedit', { branch: V('e-branch'), dept: V('e-dept'), role: V('e-role'), buddy: V('e-buddy'), dept0: V('e-dept0'), role0: V('e-role0') }, 'Saqlandi.'),
   pright: async k => { if (k === S.who.right) return; if (S.who.sure !== k) { S.who.sure = k; return toast(`${S.who.name}: «${RT[k]}» huquqi. Tasdiqlash uchun yana bosing.`); } await A.upd('pright', { right: k }, 'Huquq o‘zgardi, xodimga xabar ketdi.'); },
   poff: () => A.upd('poff', { why: V('o-why'), last: V('o-last'), note: V('o-note') }, 'Ish topshirish ro‘yxati ochildi.'),
   pend: async () => { const off = S.who.stage === 'off'; if (off && !S.who.sure) { S.who.sure = 1; return toast('Ilovaga kirishi yopiladi, tarixi saqlanadi. Tasdiqlash uchun yana bosing.'); } await A.upd('pend', { force: off }, off ? 'Kirish yopildi.' : 'Tayyor.'); },
@@ -266,9 +396,9 @@ const A = {
   member: async (k, b) => { S.panel = await api('member', { tg: k, ok: !b.dataset.no }); panel(); },
   link: (k, b) => { if (TG && TG.openLink) { TG.openLink(b.href); return true; } }
 };
-document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; if (b.tagName === 'A') { if (A.link('', b)) e.preventDefault(); return; } buzz('tap'); run(b, async () => A[b.dataset.a](b.dataset.k, b)); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; if (b.tagName === 'A') { if (b.dataset.v) { const o = seen(); o[b.dataset.v] = 1; mem('korildi', JSON.stringify(o)); } if (A.link('', b)) e.preventDefault(); return; } buzz('tap'); run(b, async () => A[b.dataset.a](b.dataset.k, b)); });
 const boot = async () => {
-  S.panel = null; S.who = null; S.vid = null; S.exam = null; S.les = null; S.toc = null; S.f = ''; back(); S.form = {}; S.day = 0; clearInterval(timer);
+  S.panel = null; S.who = null; S.vid = null; S.exam = null; S.les = null; S.toc = null; S.f = ''; S.br = ''; S.team = null; S.tm = null; S.my = 0; S.vg = ''; S.vt = ''; S.sec = 'jamoa'; S.ph = {}; back(); S.form = {}; S.day = 0; clearInterval(timer);
   if (!DEMO && !(TG && TG.initData)) { $('tabs').hidden = true; return show(`<div class="hero">${brand}<h1>Telegram ichida oching</h1><p class="mut">Bu ilova XMath Xodimlar boti orqali ishlaydi.</p></div>`); }
   show(`<div class="hero">${brand}<h1>Yuklanmoqda…</h1></div>`);
   try { S.me = await api('me'); if (fil) S.form.branch = S.me.opt.branches[fil - 1]; draw(); } catch (e) { show(`<div class="hero">${brand}<h1>Ochilmadi</h1><p class="mut">${h(e.message)}</p></div><div class="wrap"><p></p><button data-a="retry">Qayta urinish</button></div>`); }
@@ -277,6 +407,7 @@ A.retry = boot;
 const v = new URLSearchParams(location.search).get('v'); if (['jamoa', 'panel', 'reyting', 'imtihon', 'kitob', 'video'].includes(v)) S.tab = v;
 const fil = +new URLSearchParams(location.search).get('f');
 if (TG && TG.initData) { TG.ready(); TG.expand(); document.documentElement.dataset.theme = TG.colorScheme; try { TG.setHeaderColor(TG.colorScheme === 'dark' ? '#0a2a5c' : '#023270'); } catch (e) {} }
-window.BT_BOOT = t => { S.tab = t || 'men'; boot(); };
+if (DEMO) window.BT_APP = { S, A, draw };
+window.BT_BOOT = t => { S.tab = t || 'men'; return boot(); };
 boot();
 }
