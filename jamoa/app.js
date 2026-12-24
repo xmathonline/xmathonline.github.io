@@ -145,7 +145,7 @@ const center = async seg => {
 <div class="wrap up2">${seg}${c.vids.length ? `<h2>Video</h2><div class="vids">${c.vids.map(x => `<a class="btn" href="${h(x.u)}" data-a="link">▶ ${h(x.t)}</a>`).join('')}</div>` : ''}<h2>Yo‘limiz</h2><ol class="road hist">${c.hist.map((x, i) => `<li class="${i === c.hist.length - 1 ? 'now' : ''}"><i></i><div><small>${h(x[0])}</small><h3>${h(x[1])}</h3><p>${h(x[2])}</p></div></li>`).join('')}</ol>
 <div class="card sky"><h3>Oliy maqsadimiz</h3><p>${h(c.goal)}</p></div><h2>Yetti qadriyat</h2><ol class="vals">${c.vals.map(x => `<li>${h(x)}</li>`).join('')}</ol>
 <h2>Tuzilmamiz</h2><p class="mut">Pastdagi lavozim yuqoridagiga hisobot beradi. Ismlar jamoa ro‘yxatdan o‘tgani sari o‘zi chiqadi.</p><div class="scroll">${[['', 'Butun biznes']].concat(c.branches.map(b => [b, b])).map(([k, t]) => `<button class="${k === fil ? '' : 'ghost'}" data-a="org" data-k="${h(k)}">${h(t)}</button>`).join('')}</div><ul class="org">${root.map(t => node(t, 0)).join('')}</ul>
-<p></p>${c.ok ? '<div class="card mint"><h3>Sinovdan o‘tgansiz</h3><p>Markaz haqidagi 5 savolga to‘g‘ri javob berdingiz.</p></div>' : '<button class="hot" data-a="qzgo">5 savollik sinov</button>'}</div>`);
+<p></p>${c.pass ? '<div class="card mint"><h3>Sinovdan o‘tgansiz</h3><p>Markaz haqidagi 5 savolga to‘g‘ri javob berdingiz.</p></div>' : '<button class="hot" data-a="qzgo">5 savollik sinov</button>'}</div>`);
 };
 const quiz = () => {
   const z = S.qz, q = z.qs[z.i];
@@ -419,7 +419,7 @@ const A = {
   org: k => { S.org = k; const y = scrollY; draw(); scrollTo(0, y); },
   qzgo: async () => { const r = await api('quiz'); S.qz = { id: r.id, qs: r.qs, i: 0, ans: [] }; draw(); },
   qzout: () => { S.qz = null; back(); draw(); },
-  qzans: async k => { const z = S.qz; z.ans[z.i] = +k; if (z.i < z.qs.length - 1) { z.i++; return quiz(); } const r = await api('quizEnd', { id: z.id, ans: z.ans }); S.qz = null; S.me.staff = r.staff; if (r.pass) S.ctr.ok = true; buzz(r.pass ? 'success' : 'warning'); toast(r.pass ? `${r.ok} / 5. O‘tdingiz!` : `${r.ok} / 5. Kamida 4 ta kerak, sahifani o‘qib qayta urinib ko‘ring.`); draw(); },
+  qzans: async k => { const z = S.qz; z.ans[z.i] = +k; if (z.i < z.qs.length - 1) { z.i++; return quiz(); } const r = await api('quizEnd', { id: z.id, ans: z.ans }); S.qz = null; S.me.staff = r.staff; if (r.pass) S.ctr.pass = true; buzz(r.pass ? 'success' : 'warning'); toast(r.pass ? `${r.right} / 5. O‘tdingiz!` : `${r.right} / 5. Kamida 4 ta kerak, sahifani o‘qib qayta urinib ko‘ring.`); draw(); },
   podo: k => { S.pd = k; S.form.pa = S.form.pb = ''; podOne(); scrollTo(0, 0); },
   podout: () => { S.pd = null; draw(); },
   podsend: async () => { S.form.pa = V('p-a'); S.form.pb = V('p-b'); const r = await api('podDone', { id: S.pd, a: S.form.pa, b: S.form.pb }); S.me.staff = r.staff; S.pod = r; buzz('success'); toast(`Rahmat! ${r.pts} ball qo‘shildi.`); podOne(); },
