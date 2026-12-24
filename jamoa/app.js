@@ -8,7 +8,7 @@ const buzz = k => { try { k === 'tap' ? TG.HapticFeedback.impactOccurred('light'
 const dmy = s => String(s || '').slice(0, 10).split('-').reverse().join('.');
 const WD = ['yak', 'dush', 'sesh', 'chor', 'pay', 'jum', 'shan'], wd = s => WD[new Date(s + 'T12:00:00Z').getUTCDay()];
 const ST = { suhbat: 'HR suhbati', zaxira: 'Zaxira', menejer: 'Menejer suhbati', asoschi: 'Asoschi tasdig‘i', qabul: 'Qabul qilindi', rad: 'Rad etildi' };
-const S = { me: null, tab: 'men', form: {}, qs: [], ans: {}, i: 0, panel: null, f: '', exam: null, day: 0, les: null, toc: null, book: '', vid: null, vg: '', sec: 'jamoa', who: null, pf: '', br: '', ps: 'pasport', team: null, tm: null, tb: '', ts: 'jamoa', ph: {}, rate: null, vt: '' };
+const S = { me: null, tab: 'men', form: {}, qs: [], ans: {}, i: 0, panel: null, f: '', exam: null, day: 0, les: null, toc: null, book: '', vid: null, vg: '', sec: 'jamoa', who: null, pf: '', br: '', ps: 'pasport', team: null, tm: null, tb: '', ts: 'jamoa', ph: {}, rate: null, vt: '', sop: null };
 let timer = 0, tt = 0;
 
 const api = async (a, p) => {
@@ -60,6 +60,7 @@ const tabs = () => {
 };
 const draw = () => {
   const m = S.me; tabs();
+  if (S.tab === 'pasport') { S.tab = 'men'; tabs(); if (m.mode === 'staff') return A.mine(); }
   if (m.mode === 'staff') return ({ men: home, kitob: books, video: videos, reyting: team, imtihon: exam, panel: panel }[S.tab] || home)();
   if (m.mode === 'candidate') return cand();
   if (m.mode === 'waiting') return show(`<div class="hero">${brand}<h1>So‘rovingiz yuborildi</h1><p class="mut">${h(m.name)}, tasdiqlangach bot Sizga yozadi.</p></div>`);
@@ -136,12 +137,17 @@ ${x.me ? '<p></p><button data-a="mine">Pasportimni to‘ldirish</button>' : `<h2
 };
 /* O‘z pasporti */
 const road = p => `<ol class="road">${p.map((x, i) => `<li class="${i === p.length - 1 ? 'now' : ''}"><i></i><div><h3>${h(x.role)}</h3><small class="mut">${[x.dept, x.branch].filter(Boolean).map(h).join(' · ')}</small></div><small>${x.d ? my(x.d) : 'hozir'}</small></li>`).join('')}</ol>`;
+const myrate = s => { // faqat o‘ziga ko‘rinadi
+  const r = s.rates[0]; if (!r) return '';
+  const k = f => r.s.map((v, i) => [v, i]).filter(x => f(x[0])), up = k(v => v >= 4).sort((a, b) => b[0] - a[0]), low = k(v => v <= 3).sort((a, b) => a[0] - b[0]), li0 = a => a.map(([v, i]) => `<p>${SK[i]}<small>${v} / 5</small></p>`).join('');
+  return `<h2>Rahbar bahosi</h2>${radar(r.s, s.rates[1] && s.rates[1].s)}<p class="mut" style="text-align:center">${dmy(r.day)}, ${h(r.by)}${s.rates[1] ? '. Uzuq chiziq: oldingi baho' : ''}. Jamoadoshlar ko‘rmaydi.</p><div class="two"><div class="card mint"><h3>Kuchli tomonlarim</h3>${r.good ? `<p>${h(r.good)}</p>` : ''}${li0(up)}</div><div class="card peach"><h3>Keyingi 90 kunda</h3>${r.grow ? `<p>${h(r.grow)}</p>` : ''}${li0(low) || (r.grow ? '' : '<p>Shu darajani saqlang.</p>')}</div></div>${low.slice(0, 2).map(([, i]) => `<button class="les" data-a="help" data-k="${i}"><b class="n">${HELP[i][1]}</b><span>${SK[i]}<small class="mut">${BK[HELP[i][0]]}, ${HELP[i][1]}-dars</small></span></button>`).join('')}`;
+};
 const mine = () => {
   const s = S.me.staff, b = s.bio;
   back(A.mineout);
   show(`<div class="hero pass"><button class="ghost up" data-a="mineout">Orqaga</button>${ava(s.id, s.name, 'xxl')}<h1>${h(s.name)}</h1><p class="mut">${h(s.role)}${s.dept ? ' · ' + h(s.dept) : ''}</p>${s.start ? `<div class="chips">${s.branch ? `<span>${h(s.branch)}</span>` : ''}<span>${since(s.start)} jamoada</span></div>` : ''}</div>
 <div class="wrap"><h2>Rasm</h2>${picbtn}${S.ph[s.id] ? '<p></p><button class="ghost" data-a="picdel">Rasmni o‘chirish</button>' : ''}
-${s.right === 'asoschi' ? '' : `<h2>Yo‘lim</h2>${road(s.path)}`}<h2>O‘zim haqimda</h2><p class="mut">Buni jamoadoshlar ko‘radi.</p><label>Kuchli tomonim<input id="b-good" maxlength="140" placeholder="Masalan: ota-onalar bilan til topishaman" value="${h(b.good)}"></label><label>O‘rganmoqchiman<input id="b-learn" maxlength="140" placeholder="Masalan: CRM bilan tez ishlash" value="${h(b.learn)}"></label><label>Qiziqishim<input id="b-like" maxlength="140" placeholder="Masalan: shaxmat, kitob" value="${h(b.like)}"></label><p></p><button data-a="biosave">Saqlash</button></div>`);
+${s.right === 'asoschi' ? '' : `<h2>Yo‘lim</h2>${road(s.path)}`}${myrate(s)}<h2>O‘zim haqimda</h2><p class="mut">Buni jamoadoshlar ko‘radi.</p><label>Kuchli tomonim<input id="b-good" maxlength="140" placeholder="Masalan: ota-onalar bilan til topishaman" value="${h(b.good)}"></label><label>O‘rganmoqchiman<input id="b-learn" maxlength="140" placeholder="Masalan: CRM bilan tez ishlash" value="${h(b.learn)}"></label><label>Qiziqishim<input id="b-like" maxlength="140" placeholder="Masalan: shaxmat, kitob" value="${h(b.like)}"></label><p></p><button data-a="biosave">Saqlash</button></div>`);
 };
 /** Rasm telefonda 320×320 qilib kesiladi, keyin yuboriladi */
 const shrink = async f => {
@@ -162,12 +168,13 @@ const back = f => { try { TG.BackButton.offClick(S.bk); if (f) { S.bk = f; TG.Ba
 const rich = s => h(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const table = t => {
   const [hd, ...rows] = t;
-  if (hd.length < 3) return `<table><thead><tr>${hd.map(c => `<th scope="col">${rich(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  if (hd.length < 3) return `<table><thead><tr>${hd.map((c, i) => `<th scope="col"${!i && /^(Vaqt|Kun|Hafta|Qachon|№)$/.test(c) ? ' style="width:30%"' : ''}>${rich(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const k = hd[0] === '№' ? 1 : 0; // uch va undan ko‘p ustun telefonga sig‘maydi: har qator alohida kartochka
   return `<div class="cards">${rows.map(r => `<div><h4>${k && r[0] ? rich(r[0]) + '. ' : ''}${rich(r[k])}</h4>${r.slice(k + 1).map((c, i) => c ? `<p><small>${rich(hd[i + k + 1])}</small>${rich(c)}</p>` : '').join('')}</div>`).join('')}</div>`;
 };
 const block = b => ({
   h: () => `<h2>${rich(b[1])}</h2>`,
+  h3: () => `<h3 class="sub">${rich(b[1])}</h3>`,
   p: () => `<p>${rich(b[1])}</p>`,
   u: () => `<ul>${b[1].map(x => `<li>${rich(x)}</li>`).join('')}</ul>`,
   o: () => `<ol start="${b[2] || 1}">${b[1].map(x => `<li>${rich(x)}</li>`).join('')}</ol>`,
@@ -176,14 +183,32 @@ const block = b => ({
   v: () => `<a class="vid" href="${h(b[4])}" data-a="link"><i aria-hidden="true">▶</i><span><b>${h(b[1])}</b><small>${h(b[2] || b[3])}</small></span></a>`,
   k: () => `<section class="box ${b[1]}">${b[2] ? `<h3>${h(b[2])}</h3>` : ''}${b[3].map(block).join('')}</section>`
 }[b[0]] || (() => ''))();
+/* Ish kitobi: xodimda o‘ziniki, rahbarda ro‘yxat. Har bo‘lim alohida ochiladi */
+const segB = b => `<div class="seg s3">${[['ish', S.me.staff.right === 'xodim' ? 'Ish kitobim' : 'Ish kitoblari'], ['sotuv', 'Sotuv'], ['marketing', 'Marketing']].map(([k, t]) => `<button class="${k === b ? '' : 'ghost'}" data-a="book" data-k="${k}">${t}</button>`).join('')}</div>`;
+const sop = async () => {
+  const wait = `<div class="hero">${brand}<h1>Ish kitobi</h1></div><div class="wrap up2">${segB('ish')}<p class="mut">Yuklanmoqda…</p></div>`;
+  if (!S.sop) { show(wait); try { S.sop = await api('sop'); if (S.sop.list.length === 1) S.sop = await api('sop', { r: S.sop.list[0].r }); } catch (e) { S.sop = null; return toast(e.message); } if (S.tab !== 'kitob' || S.book !== 'ish') return; }
+  const d = S.sop, one = d.list.length === 1, row = x => `<button class="les" data-a="sopr" data-k="${h(x.r)}"><b class="n">${h(x.r[0])}</b><span>${h(x.r)}${d.own === x.r ? '<small class="mut">Sizning lavozimingiz</small>' : ''}</span>${d.can && !x.ok ? '<i class="tag hot">Qoralama</i>' : ''}</button>`;
+  if (!d.r) {
+    back();
+    const on = d.list.filter(x => x.ok), off = d.list.filter(x => !x.ok);
+    return show(`<div class="hero">${brand}<h1>Ish kitoblari</h1><p class="mut">Har lavozim: kunlik ro‘yxat, tartiblar, tayyor gaplar.</p></div><div class="wrap up2">${segB('ish')}${on.length ? `<h2>Xodimlarga ochiq <span class="cnt">${on.length}</span></h2>${on.map(row).join('')}` : ''}${off.length ? `<h2>Tasdig‘ingizni kutyapti <span class="cnt">${off.length}</span></h2><p class="mut">Bularni hozir faqat Siz ko‘rasiz. Kitobni ochib o‘qing, pastida ruxsat tugmasi bor.</p>${off.map(row).join('')}` : ''}${d.list.length ? '' : '<div class="card sky"><h3>Kitobingiz tayyorlanyapti</h3><p>Lavozimingiz ish kitobi ochilgach, shu yerda chiqadi.</p></div>'}</div>`);
+  }
+  if (one) back(); else back(A.sopout);
+  const cut = d.x.findIndex(b => b[0] === 'h'), intro = d.x.slice(0, cut < 0 ? d.x.length : cut), parts = [], cur = d.list.find(x => x.r === d.r);
+  d.x.slice(intro.length).forEach(b => { if (b[0] === 'h') parts.push([b[1], []]); else parts[parts.length - 1][1].push(b); });
+  show(`<div class="hero">${one ? brand : '<button class="ghost up" data-a="sopout">Hamma kitoblar</button>'}<h1>${h(d.r)}</h1><p class="mut">Ish kitobi, ${parts.length} bo‘lim</p></div><div class="wrap up2 read">${segB('ish')}<div class="intro">${intro.map(block).join('')}</div>
+${parts.map(([t, a], i) => `<details class="part"${i ? '' : ' open'}><summary><div><h3>${h(t)}</h3></div></summary><div>${a.map(block).join('')}</div></details>`).join('')}${d.can ? `<p></p>${cur.ok ? '<button class="ghost" data-a="sopset" data-k="">Xodimlardan yopish</button>' : '<button class="hot" data-a="sopset" data-k="1">Xodimlarga ochish</button>'}` : ''}</div>`);
+};
 const books = async () => {
   if (S.les) return lesson();
-  const my = { Marketing: 'marketing' }[S.me.staff.dept] || 'sotuv', b = S.book || (S.book = mem('kitob') || my);
+  if ((S.book || (S.book = mem('kitob') || (S.me.staff.sop || S.me.staff.right !== 'xodim' ? 'ish' : ''))) === 'ish') return sop();
+  const my = { Marketing: 'marketing' }[S.me.staff.dept] || 'sotuv', b = S.book || (S.book = my);
   if (!S.toc) { show(`<div class="hero">${brand}<h1>Darslar</h1></div><div class="wrap"><p class="mut">Yuklanmoqda…</p></div>`); try { S.toc = await api('toc'); } catch (e) { return toast(e.message); } if (S.tab !== 'kitob') return; }
   const list = S.toc[b] || [], les = list.filter(x => x[0] < 100), ext = list.filter(x => x[0] > 100), last = +mem('dars_' + b), cur = les.find(x => x[0] === last);
   const row = x => `<button class="les" data-a="les" data-k="${x[0]}"><b class="n">${x[0] < 100 ? x[0] : '+'}</b><span>${h(x[1])}</span></button>`;
-  show(`<div class="hero">${brand}<h1>Darslar</h1><p class="mut">${BK[b]}: ${les.length} dars, har darsda matn, video va test.</p></div><div class="wrap" style="padding-top:18px">
-<div class="row">${Object.keys(BK).map(k => `<button class="${k === b ? '' : 'ghost'}" data-a="book" data-k="${k}">${k === 'sotuv' ? 'Sotuv' : 'Marketing'}</button>`).join('')}</div>
+  show(`<div class="hero">${brand}<h1>Darslar</h1><p class="mut">${BK[b]}: ${les.length} dars, har darsda matn, video va test.</p></div><div class="wrap up2">
+${segB(b)}
 ${cur ? `<h2>To‘xtagan joyingiz</h2>${row(cur)}` : ''}${ext.length ? `<h2>Ish paytida kerak bo‘ladi</h2>${ext.map(row).join('')}` : ''}${TP[b].map(([, t], i) => { const a = les.filter(x => topic(b, x[0]) === i); return a.length ? `<h2>${h(t)} <span class="cnt">${a.length}</span></h2>${a.map(row).join('')}` : ''; }).join('')}</div>`);
 };
 const lesson = () => {
@@ -320,7 +345,7 @@ const pcard = () => {
 <h2>Ma’lumoti</h2><div class="li"><div><small class="mut">Telefon</small><h3>${x.phone ? `<a href="tel:${h(x.phone)}">${h(x.phone)}</a>` : '—'}</h3></div>${x.user ? `<button class="fix ghost" style="width:auto" data-a="tg" data-k="${h(x.user)}">Yozish</button>` : ''}</div><div class="li"><div><small class="mut">Tug‘ilgan kun</small><h3>${dmy(x.born) || '—'}</h3></div><div><small class="mut">Ishga kirgan</small><h3>${dmy(x.start) || '—'}</h3></div></div>${x.buddy ? `<div class="li"><div><small class="mut">Hamrohi</small><h3>${h(x.buddy)}</h3></div></div>` : ''}`,
     baho: () => `${r ? `${radar(r.s, x.rates[1] && x.rates[1].s)}<p class="mut" style="text-align:center">${dmy(r.day)}, ${h(r.by)}${x.rates[1] ? '. Uzuq chiziq: oldingi baho' : ''}</p>` : '<div class="card sky"><h3>Hali baholanmagan</h3><p>Oltita mezon, 1 daqiqa. Shundan keyin kuchli va o‘sadigan tomonlari o‘zi chiqadi.</p></div>'}
 ${weak.length ? `<h2>O‘sishi uchun darslar</h2>${weak.map(([, i]) => `<button class="les" data-a="help" data-k="${i}"><b class="n">${HELP[i][1]}</b><span>${SK[i]}<small class="mut">${BK[HELP[i][0]]}, ${HELP[i][1]}-dars</small></span></button>`).join('')}` : ''}
-${c.rate ? `<h2>${r ? 'Yangi baho' : 'Baholash'}</h2><p class="mut">1 — juda past, 3 — me’yorda, 5 — namuna. Bahoni faqat rahbarlar ko‘radi.</p>${SK.map((t, i) => `<div class="rt"><b id="rl${i}">${t}</b><div role="group" aria-labelledby="rl${i}">${[1, 2, 3, 4, 5].map(v => `<button data-a="rset" data-k="${i}-${v}" aria-pressed="${f.s[i] === v}">${v}</button>`).join('')}</div></div>`).join('')}<label>Eng kuchli tomoni<input id="r-good" maxlength="200" placeholder="Bitta aniq misol bilan" value="${h(f.good)}"></label><label>Nimani yaxshilashi kerak<input id="r-grow" maxlength="200" placeholder="Keyingi 90 kun uchun bitta ish" value="${h(f.grow)}"></label><p></p><button class="hot" data-a="rsave">Bahoni saqlash</button>` : ''}
+${c.rate ? `<h2>${r ? 'Yangi baho' : 'Baholash'}</h2><p class="mut">1 — juda past, 3 — me’yorda, 5 — namuna. Bahoni xodimning o‘zi ham ko‘radi, jamoadoshlari ko‘rmaydi.</p>${SK.map((t, i) => `<div class="rt"><b id="rl${i}">${t}</b><div role="group" aria-labelledby="rl${i}">${[1, 2, 3, 4, 5].map(v => `<button data-a="rset" data-k="${i}-${v}" aria-pressed="${f.s[i] === v}">${v}</button>`).join('')}</div></div>`).join('')}<label>Eng kuchli tomoni<input id="r-good" maxlength="200" placeholder="Bitta aniq misol bilan" value="${h(f.good)}"></label><label>Nimani yaxshilashi kerak<input id="r-grow" maxlength="200" placeholder="Keyingi 90 kun uchun bitta ish" value="${h(f.grow)}"></label><p></p><button class="hot" data-a="rsave">Bahoni saqlash</button>` : ''}
 ${x.rates.length > 1 ? `<h2>Oldingi baholar</h2>${x.rates.slice(1).map(q => `<div class="li"><div><h3>${dmy(q.day)}</h3><small class="mut">${h(q.by)}</small></div><b>${one(mean(q.s))}</b></div>`).join('')}` : ''}`,
     oqish: () => `<h2>O‘qishi</h2>${x.onb ? bars([['Birinchi 10 kun vazifalari', x.onb.done + ' / ' + x.onb.n]], 0).replace('width:0%', `width:${x.onb.n ? x.onb.done * 100 / x.onb.n : 0}%`) : ''}${x.books.map(b => `<div class="br"><span>${BK[b.b]}</span><b>${b.ok} / ${b.n}</b><i style="width:${b.n ? b.ok * 100 / b.n : 0}%"></i></div>`).join('') || '<p class="mut">Kitob saytidagi hisobi hali ulanmagan. U yerda ham shu ism-familiya bilan ro‘yxatdan o‘tishi kerak.</p>'}${x.last === null ? '' : `<p class="mut">Oxirgi marta ${x.last ? x.last + ' kun oldin' : 'bugun'} o‘qigan.</p>`}
 <h2>Imtihonlari</h2>${x.exams.map(e => `<div class="li"><div>${dmy(e.day)}</div><b>${e.pct}%</b><span class="tag${e.ok ? '' : ' hot'}">${e.ok ? 'O‘tdi' : 'O‘tmadi'}</span></div>`).join('') || '<p class="mut">Hali topshirmagan.</p>'}${x.exam && x.stage !== 'gone' ? `<p class="mut">Keyingisi: ${dmy(x.exam)}</p>` : ''}`,
@@ -349,6 +374,9 @@ const A = {
   slot: async k => { S.me = await api('slot', { slot: k }); buzz('success'); draw(); },
   join: async () => { grab(); S.form.pic = $('f-pic').checked; S.me = await api('join', S.form); draw(); },
   book: k => { S.book = k; mem('kitob', k); draw(); },
+  sopr: async k => { S.sop = await api('sop', { r: k }); draw(); scrollTo(0, 0); },
+  sopout: () => { S.sop = Object.assign({}, S.sop, { r: '' }); draw(); },
+  sopset: async k => { S.sop = await api('sopOpen', { r: S.sop.r, on: !!k }); buzz('success'); toast(k ? 'Kitob xodimlarga ochildi.' : 'Kitob yopildi, faqat Siz ko‘rasiz.'); draw(); },
   les: async k => { S.les = await api('lesson', { b: S.book, n: +k }); if (+k < 100) mem('dars_' + S.book, k); lesson(); },
   lesout: () => { S.les = null; back(); draw(); },
   day: k => { S.day = +k; draw(); },
@@ -376,7 +404,7 @@ const A = {
   ps: k => { keep(); S.ps = k; pcard(); },
   rset: (k, b) => { const [i, v] = k.split('-').map(Number); S.rate.s[i] = v; [...b.parentNode.children].forEach((e, n) => e.setAttribute('aria-pressed', n + 1 === v)); },
   rsave: async () => { keep(); if (SK.some((_, i) => !S.rate.s[i])) return toast('Oltita mezonning hammasini baholang.'); await A.upd('rate', { s: S.rate.s, good: S.rate.good, grow: S.rate.grow }, 'Baho saqlandi.'); S.rate = null; pcard(); },
-  help: async k => { const [b, n] = HELP[+k]; if (!S.toc) S.toc = await api('toc'); S.who = null; S.br = ''; S.tab = 'kitob'; S.book = b; tabs(); await A.les(n); },
+  help: async k => { const [b, n] = HELP[+k]; if (!S.toc) S.toc = await api('toc'); S.who = null; S.br = ''; S.my = 0; S.tab = 'kitob'; S.book = b; tabs(); await A.les(n); },
   step: async (k, b) => { const y = scrollY; S.me.staff = (await api('step', { k, on: b.getAttribute('aria-pressed') !== 'true' })).staff; draw(); scrollTo(0, y); },
   sec: k => { S.sec = k; S.pf = ''; S.br = ''; panel(); },
   pf: k => { S.sec = 'xodimlar'; S.pf = k; panel(); },
@@ -398,13 +426,13 @@ const A = {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; if (b.tagName === 'A') { if (b.dataset.v) { const o = seen(); o[b.dataset.v] = 1; mem('korildi', JSON.stringify(o)); } if (A.link('', b)) e.preventDefault(); return; } buzz('tap'); run(b, async () => A[b.dataset.a](b.dataset.k, b)); });
 const boot = async () => {
-  S.panel = null; S.who = null; S.vid = null; S.exam = null; S.les = null; S.toc = null; S.f = ''; S.br = ''; S.team = null; S.tm = null; S.my = 0; S.vg = ''; S.vt = ''; S.sec = 'jamoa'; S.ph = {}; back(); S.form = {}; S.day = 0; clearInterval(timer);
+  S.panel = null; S.who = null; S.vid = null; S.exam = null; S.les = null; S.toc = null; S.sop = null; S.book = ''; S.f = ''; S.br = ''; S.team = null; S.tm = null; S.my = 0; S.vg = ''; S.vt = ''; S.sec = 'jamoa'; S.ph = {}; back(); S.form = {}; S.day = 0; clearInterval(timer);
   if (!DEMO && !(TG && TG.initData)) { $('tabs').hidden = true; return show(`<div class="hero">${brand}<h1>Telegram ichida oching</h1><p class="mut">Bu ilova XMath Xodimlar boti orqali ishlaydi.</p></div>`); }
   show(`<div class="hero">${brand}<h1>Yuklanmoqda…</h1></div>`);
   try { S.me = await api('me'); if (fil) S.form.branch = S.me.opt.branches[fil - 1]; draw(); } catch (e) { show(`<div class="hero">${brand}<h1>Ochilmadi</h1><p class="mut">${h(e.message)}</p></div><div class="wrap"><p></p><button data-a="retry">Qayta urinish</button></div>`); }
 };
 A.retry = boot;
-const v = new URLSearchParams(location.search).get('v'); if (['jamoa', 'panel', 'reyting', 'imtihon', 'kitob', 'video'].includes(v)) S.tab = v;
+const v = new URLSearchParams(location.search).get('v'); if (['jamoa', 'panel', 'reyting', 'imtihon', 'kitob', 'video'].includes(v)) S.tab = v; else if (v === 'pasport') S.tab = v;
 const fil = +new URLSearchParams(location.search).get('f');
 if (TG && TG.initData) { TG.ready(); TG.expand(); document.documentElement.dataset.theme = TG.colorScheme; try { TG.setHeaderColor(TG.colorScheme === 'dark' ? '#0a2a5c' : '#023270'); } catch (e) {} }
 if (DEMO) window.BT_APP = { S, A, draw };
