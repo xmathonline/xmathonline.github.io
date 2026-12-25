@@ -139,3 +139,9 @@ button.vcard{display:grid;width:100%;justify-items:stretch;align-content:start;b
 .card.pls .opt{background:var(--soft);color:var(--ink)}
 .seg+.tick,.seg+button,.seg+.opt{margin-top:12px}
 .tick.ac[aria-pressed=true] span{color:var(--ink)}.tick.ac[aria-pressed=true] small{color:var(--mut)}
+.nw{white-space:nowrap}.pt{padding:12px 0;border-top:1px solid var(--line);font-size:15px;font-weight:600;line-height:1.35}.pt>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:8px}.pt button{min-height:44px;padding:0 6px;font-size:14px;background:var(--soft);color:var(--ink)}.pt button[aria-pressed=true]{background:var(--act);color:var(--actink)}
+.ptot{position:sticky;bottom:88px;display:flex;justify-content:space-between;align-items:center;margin:14px 0;padding:12px 18px;border-radius:16px;background:var(--navy);color:#fff;font-weight:700}.ptot b{font-size:20px}
+a.les{text-decoration:none}.supl{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sos{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}.sos a{grid-column:span 2;display:grid;place-items:center;padding:12px 4px;border-radius:16px;background:var(--card);box-shadow:var(--sh);color:var(--ink);text-decoration:none;text-align:center;line-height:1.25}.sos a:nth-child(-n+2){grid-column:span 3;background:#b93212;color:#fff}.sos b{font-size:26px;font-weight:800}
+.who2{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.supl button{width:auto;flex:none;padding:0 16px}.part .les{padding-left:0;padding-right:0;box-shadow:none;grid-template-columns:36px 1fr}
