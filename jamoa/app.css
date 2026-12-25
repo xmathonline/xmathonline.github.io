@@ -138,3 +138,4 @@ button.vcard{display:grid;width:100%;justify-items:stretch;align-content:start;b
 .kick{font-weight:700;margin:0 0 4px}
 .card.pls .opt{background:var(--soft);color:var(--ink)}
 .seg+.tick,.seg+button,.seg+.opt{margin-top:12px}
+.tick.ac[aria-pressed=true] span{color:var(--ink)}.tick.ac[aria-pressed=true] small{color:var(--mut)}
