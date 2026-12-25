@@ -117,3 +117,24 @@ button.vcard{display:grid;width:100%;justify-items:stretch;align-content:start;b
 .yn{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px;font-weight:600;line-height:1.35}.yn>div{display:flex;gap:6px}.yn button{width:auto;min-width:56px;min-height:44px;padding:0 12px;background:var(--soft);color:var(--ink)}.yn button[aria-pressed=true]{background:var(--act);color:var(--actink)}
 .ends{display:flex;justify-content:space-between;margin-top:6px}.card .li{margin-top:10px}
 .card button.sm{width:auto;min-height:44px;padding:0 16px;margin:10px 8px 0 0;font-size:14px;background:var(--soft);color:var(--ink)}.card.wh .ghost{background:var(--soft);color:var(--ink)}.card .li{padding-left:0;padding-right:0;box-shadow:none}
+
+.zs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.zs button{display:block;padding:12px 4px;background:var(--zb);color:var(--zi);border-radius:16px;min-height:0;line-height:1.2;box-shadow:none}
+.zs b{display:block;font-size:26px;font-weight:800}
+.zs small{font-size:11.5px;font-weight:700;color:inherit}
+.zs button[aria-pressed=true]{outline:3px solid var(--zi);outline-offset:-3px}
+.z-q{--zb:light-dark(#ffdcd3,#4a1a10);--zi:light-dark(#8f1f05,#ffb6a3)}
+.z-s{--zb:light-dark(#ffefc2,#40300a);--zi:light-dark(#6b4a00,#ffdc85)}
+.z-y{--zb:light-dark(#d3f2e1,#0f3a28);--zi:light-dark(#0c5a3b,#8be3b8)}
+.z-n{--zb:var(--soft);--zi:var(--mut)}
+.card.zc .zh{display:flex;align-items:center;gap:12px;width:100%;background:none;color:var(--ink);padding:0;margin:0;border-radius:0;text-align:start;min-height:44px;box-shadow:none}
+.zc .zh>span:last-of-type{flex:1;min-width:0}
+.zc .zh b,.zc .zh small{display:block}
+.zc .tag{background:var(--zb);color:var(--zi);font-style:normal}
+.zc .zl{margin:8px 0;justify-content:flex-start}
+.zc .zl span{background:var(--soft);color:var(--ink)}
+.pls h3{margin:4px 0 12px}
+.pls details{margin-top:8px}
+.kick{font-weight:700;margin:0 0 4px}
+.card.pls .opt{background:var(--soft);color:var(--ink)}
+.seg+.tick,.seg+button,.seg+.opt{margin-top:12px}
