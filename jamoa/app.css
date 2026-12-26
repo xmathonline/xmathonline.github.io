@@ -148,3 +148,7 @@ a.les{text-decoration:none}.supl{display:flex;justify-content:space-between;alig
 .own{flex-wrap:wrap}.own button{flex:1;min-width:92px;padding:12px;border-radius:16px;background:#ffffff1f;color:#fff;text-align:start;justify-content:start;justify-items:start;place-content:start;height:auto}.own small{font-weight:500}
 .yd{display:flex;flex-wrap:wrap;gap:8px}.yd span{display:inline-flex;align-items:center;gap:7px;padding:8px 13px 8px 9px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:14px}.yd i{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;opacity:.35;font-style:normal;font-size:12px;line-height:14px;text-align:center}.yd .on i{opacity:1}
 .yc h3{margin:6px 0 4px}.yc label{margin-top:12px}.yr{margin:12px 0;padding:12px 14px;border-radius:16px;border:1px solid var(--line)}.yr div{display:flex;align-items:baseline;gap:12px}.yr b{font-size:26px;letter-spacing:-.02em}.yr i{font-style:normal;opacity:.5}
+.ikki{margin:18px 0 6px}
+.mli{display:flex;gap:12px;align-items:center;padding:0 0 14px}
+.mli>div{flex:1;min-width:0;padding:0}
+.mli>button{width:auto;flex:none;margin:0;min-height:44px;padding:0 14px}
